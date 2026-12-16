@@ -16,10 +16,7 @@ pub struct ContactRequest {
     pub message: String,
 }
 
-pub async fn store(
-    contact: Section<Contact>,
-    Valid(form): Valid<ContactRequest>,
-) -> laravel::Result<Redirect> {
+pub async fn store(contact: Section<Contact>, Valid(form): Valid<ContactRequest>) -> laravel::Result<Redirect> {
     mail::to(&contact.to)
         .queue(ContactMessage {
             name: form.name,

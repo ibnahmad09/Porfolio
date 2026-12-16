@@ -28,11 +28,7 @@ async fn invalid_input_is_rejected_without_sending_mail(app: Application) {
     let mail = mail::fake();
 
     app.post("/contact")
-        .form([
-            ("name", "Ana"),
-            ("email", "not-an-email"),
-            ("message", "short"),
-        ])
+        .form([("name", "Ana"), ("email", "not-an-email"), ("message", "short")])
         .await
         .assert_redirect()
         .assert_invalid(&["email", "message"]);
@@ -46,11 +42,7 @@ async fn contact_is_throttled_per_client(app: Application) {
     let client = [203, 0, 113, 9];
 
     for _ in 0..5 {
-        app.post("/contact")
-            .with_ip(client)
-            .form(VALID)
-            .await
-            .assert_redirect();
+        app.post("/contact").with_ip(client).form(VALID).await.assert_redirect();
     }
 
     app.post("/contact")
