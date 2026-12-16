@@ -11,6 +11,7 @@ interface ProfileData {
     email: string;
     linkedin: string;
     github: string;
+    instagram: string;
     intro: string;
     description: string;
     outro: string;
@@ -26,6 +27,7 @@ export default function Profile({ profile }: { profile: ProfileData }) {
         email: profile.email,
         linkedin: profile.linkedin,
         github: profile.github,
+        instagram: profile.instagram,
         intro: profile.intro,
         description: profile.description,
         outro: profile.outro,
@@ -109,7 +111,7 @@ export default function Profile({ profile }: { profile: ProfileData }) {
                         {errors.github && <p className="mt-1 text-xs text-red-600">{errors.github}</p>}
                     </div>
 
-                    <div className="sm:col-span-2">
+                    <div>
                         <label className="mb-1 block text-xs font-medium text-slate-700">Path LinkedIn</label>
                         <input
                             type="text"
@@ -119,6 +121,18 @@ export default function Profile({ profile }: { profile: ProfileData }) {
                             className={inputClass}
                         />
                         {errors.linkedin && <p className="mt-1 text-xs text-red-600">{errors.linkedin}</p>}
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-xs font-medium text-slate-700">Username Instagram</label>
+                        <input
+                            type="text"
+                            value={data.instagram}
+                            onChange={(e) => setData('instagram', e.target.value)}
+                            placeholder="adityahmad._"
+                            className={inputClass}
+                        />
+                        {errors.instagram && <p className="mt-1 text-xs text-red-600">{errors.instagram}</p>}
                     </div>
                 </div>
 
@@ -165,7 +179,7 @@ export default function Profile({ profile }: { profile: ProfileData }) {
                                 <img
                                     src={activeAvatar}
                                     alt="Preview avatar"
-                                    className="h-16 w-16 rounded-full border border-slate-200 object-cover"
+                                    className="h-16 w-16 rounded-full border border-slate-200 object-cover object-top"
                                 />
                                 <button
                                     type="button"

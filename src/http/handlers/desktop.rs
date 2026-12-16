@@ -13,6 +13,7 @@ struct PortfolioPayload {
     email: String,
     linked_in: String,
     git_hub: String,
+    instagram: String,
     about_me: AboutMePayload,
     experiences: Vec<ExperiencePayload>,
     education: Vec<EducationPayload>,
@@ -129,6 +130,10 @@ pub async fn show() -> laravel::Result<Page> {
         git_hub: profile
             .as_ref()
             .map(|p| p.github.clone())
+            .unwrap_or_default(),
+        instagram: profile
+            .as_ref()
+            .map(|p| p.instagram.clone())
             .unwrap_or_default(),
         about_me: AboutMePayload {
             intro: profile

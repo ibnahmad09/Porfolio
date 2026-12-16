@@ -17,6 +17,7 @@ struct ProfileView {
     email: String,
     linkedin: String,
     github: String,
+    instagram: String,
     intro: String,
     description: String,
     outro: String,
@@ -35,6 +36,8 @@ pub struct UpdateProfile {
     pub linkedin: Option<String>,
     #[validate(max_length(255))]
     pub github: Option<String>,
+    #[validate(max_length(255))]
+    pub instagram: Option<String>,
     #[validate(max_length(1000))]
     pub intro: Option<String>,
     #[validate(max_length(5000))]
@@ -66,6 +69,7 @@ pub async fn edit() -> laravel::Result<Page> {
                 email: p.email,
                 linkedin: p.linkedin,
                 github: p.github,
+                instagram: p.instagram,
                 intro: p.intro,
                 description: p.description,
                 outro: p.outro,
@@ -79,6 +83,7 @@ pub async fn edit() -> laravel::Result<Page> {
             email: String::new(),
             linkedin: String::new(),
             github: String::new(),
+            instagram: String::new(),
             intro: String::new(),
             description: String::new(),
             outro: String::new(),
@@ -125,6 +130,7 @@ pub async fn update(Valid(form): Valid<UpdateProfile>) -> laravel::Result<Redire
 
     let linkedin = form.linkedin.unwrap_or_default();
     let github = form.github.unwrap_or_default();
+    let instagram = form.instagram.unwrap_or_default();
     let intro = form.intro.unwrap_or_default();
     let description = form.description.unwrap_or_default();
     let outro = form.outro.unwrap_or_default();
@@ -138,6 +144,7 @@ pub async fn update(Valid(form): Valid<UpdateProfile>) -> laravel::Result<Redire
             email: form.email,
             linkedin: linkedin,
             github: github,
+            instagram: instagram,
             intro: intro,
             description: description,
             outro: outro,
@@ -152,6 +159,7 @@ pub async fn update(Valid(form): Valid<UpdateProfile>) -> laravel::Result<Redire
             email: form.email,
             linkedin: linkedin,
             github: github,
+            instagram: instagram,
             intro: intro,
             description: description,
             outro: outro,

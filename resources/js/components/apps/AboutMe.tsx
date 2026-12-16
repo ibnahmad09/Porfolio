@@ -29,7 +29,7 @@ function AboutSection() {
             <img
                 src={user.userImage}
                 alt={`${user.firstName} ${user.lastName}`}
-                className="h-28 w-28 shrink-0 rounded-full border border-gray-200 bg-gray-50 object-cover sm:h-36 sm:w-36"
+                className="h-28 w-28 shrink-0 rounded-full border border-gray-200 bg-gray-50 object-cover object-top sm:h-36 sm:w-36"
             />
         </section>
     );

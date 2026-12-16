@@ -45,6 +45,7 @@ async fn seed_profile() -> laravel::Result<()> {
         email: "adityaahmad927@gmail.com",
         linkedin: "in/aditya-ahmad-mulyana-35bb5b252",
         github: "ibnahmad09",
+        instagram: "adityahmad._",
         intro: "Saya seorang Full Stack Developer dari Indonesia.",
         description: "I enjoy taking up complex problems and converting to an usable format. My major domains are Web Development (React / Angular / Node) and Software Development (Java / Python).",
         outro: "When I'm not developing any stuff, you will find me re-watching an episode of The Office or exploring a new place.",

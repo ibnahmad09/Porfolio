@@ -25,7 +25,7 @@ export default function LockScreen({ wallpaper, onUnlock }: { wallpaper: number;
                 <img
                     src={user.userImage}
                     alt={`${user.firstName} ${user.lastName}`}
-                    className="h-36 w-36 rounded-full border-2 border-white/40 bg-white/20 object-contain shadow-xl"
+                    className="h-36 w-36 rounded-full border-2 border-white/40 bg-white/20 object-cover shadow-xl"
                 />
                 <h1 className="text-3xl font-light tracking-wide drop-shadow-md sm:text-4xl">
                     {user.firstName} {user.lastName}

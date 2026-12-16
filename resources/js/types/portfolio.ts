@@ -52,6 +52,7 @@ export interface PortfolioData {
     email: string;
     linkedIn: string;
     gitHub: string;
+    instagram: string;
     aboutMe: {
         intro: string;
         description: string;
@@ -76,6 +77,7 @@ const emptyPortfolio: PortfolioData = {
     email: '',
     linkedIn: '',
     gitHub: '',
+    instagram: '',
     aboutMe: { intro: '', description: '', outro: '' },
     experiences: [],
     education: [],

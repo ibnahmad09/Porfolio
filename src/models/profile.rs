@@ -14,6 +14,8 @@ pub struct Profile {
     #[default]
     pub github: String,
     #[default]
+    pub instagram: String,
+    #[default]
     pub intro: String,
     #[default]
     pub description: String,

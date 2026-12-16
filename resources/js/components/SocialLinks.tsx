@@ -1,4 +1,5 @@
 import githubIcon from '../assets/social/github.svg';
+import instagramIcon from '../assets/social/instagram.svg';
 import linkedinIcon from '../assets/social/linkedin.svg';
 import { usePortfolio } from '../types/portfolio';
 
@@ -22,6 +23,15 @@ export default function SocialLinks({ iconClassName = 'h-5 w-5' }: { iconClassNa
                       ? portfolio.linkedIn
                       : `https://www.linkedin.com/${portfolio.linkedIn}`,
                   icon: linkedinIcon,
+              }
+            : null,
+        portfolio.instagram
+            ? {
+                  name: 'Instagram',
+                  href: portfolio.instagram.startsWith('http')
+                      ? portfolio.instagram
+                      : `https://www.instagram.com/${portfolio.instagram.replace(/^@/, '')}`,
+                  icon: instagramIcon,
               }
             : null,
     ].filter((item): item is { name: string; href: string; icon: string } => item !== null);

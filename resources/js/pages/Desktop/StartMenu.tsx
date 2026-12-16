@@ -48,7 +48,7 @@ export default function StartMenu({ apps, onOpenApp, onLock }: Props) {
                 <img
                     src={user.userImage}
                     alt={user.firstName}
-                    className="h-16 w-16 rounded-full border border-white/30 bg-white/10 object-contain"
+                    className="h-16 w-16 rounded-full border border-white/30 bg-white/10 object-cover object-top"
                 />
                 <p className="text-sm">Hi, {user.firstName}</p>
                 <SocialLinks iconClassName="h-5 w-5" />
