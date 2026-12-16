@@ -1,0 +1,7 @@
+{% extends "laravel::mail.message" %}
+
+{% block content %}
+    <h1>New message from {{ name }}</h1>
+    <p>Reply to: <a href="mailto:{{ email }}">{{ email }}</a></p>
+    <p style="white-space: pre-line">{{ message }}</p>
+{% endblock %}
