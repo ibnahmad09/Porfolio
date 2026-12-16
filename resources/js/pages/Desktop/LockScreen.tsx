@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react';
 
 import { Icon } from '../../components/Icon';
 import SocialLinks from '../../components/SocialLinks';
-import { user } from '../../data/user';
+import { usePortfolio } from '../../types/portfolio';
 import { wallpapers } from '../../data/wallpapers';
 
 export default function LockScreen({ wallpaper, onUnlock }: { wallpaper: number; onUnlock: () => void }) {
+    const user = usePortfolio();
     const [pin, setPin] = useState('');
 
     function submit(event: FormEvent) {

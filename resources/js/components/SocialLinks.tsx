@@ -1,15 +1,35 @@
 import githubIcon from '../assets/social/github.svg';
 import linkedinIcon from '../assets/social/linkedin.svg';
-import twitterIcon from '../assets/social/twitter.svg';
-import { user } from '../data/user';
-
-const socials = [
-    { name: 'GitHub', href: `https://github.com/${user.gitHub}`, icon: githubIcon },
-    { name: 'LinkedIn', href: `https://www.linkedin.com/${user.linkedIn}`, icon: linkedinIcon },
-    { name: 'Twitter', href: `https://twitter.com/${user.twitter}`, icon: twitterIcon },
-];
+import { usePortfolio } from '../types/portfolio';
 
 export default function SocialLinks({ iconClassName = 'h-5 w-5' }: { iconClassName?: string }) {
+    const portfolio = usePortfolio();
+
+    const socials = [
+        portfolio.gitHub
+            ? {
+                  name: 'GitHub',
+                  href: portfolio.gitHub.startsWith('http')
+                      ? portfolio.gitHub
+                      : `https://github.com/${portfolio.gitHub}`,
+                  icon: githubIcon,
+              }
+            : null,
+        portfolio.linkedIn
+            ? {
+                  name: 'LinkedIn',
+                  href: portfolio.linkedIn.startsWith('http')
+                      ? portfolio.linkedIn
+                      : `https://www.linkedin.com/${portfolio.linkedIn}`,
+                  icon: linkedinIcon,
+              }
+            : null,
+    ].filter((item): item is { name: string; href: string; icon: string } => item !== null);
+
+    if (socials.length === 0) {
+        return null;
+    }
+
     return (
         <div className="flex items-center gap-3">
             {socials.map((social) => (

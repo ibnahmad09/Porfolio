@@ -1,6 +1,6 @@
 import { Icon } from '../../components/Icon';
 import SocialLinks from '../../components/SocialLinks';
-import { user } from '../../data/user';
+import { usePortfolio } from '../../types/portfolio';
 import type { AppDefinition, AppId } from '../../types/os';
 
 interface Props {
@@ -10,6 +10,8 @@ interface Props {
 }
 
 export default function StartMenu({ apps, onOpenApp, onLock }: Props) {
+    const user = usePortfolio();
+
     return (
         <div className="flex w-[min(92vw,560px)] overflow-hidden rounded-t-md border border-white/10 bg-[#202020]/90 text-white shadow-2xl backdrop-blur-xl">
             <div className="flex w-12 shrink-0 flex-col items-center justify-between bg-black/25 py-3">

@@ -19,7 +19,7 @@ async fn a_valid_message_is_queued_to_the_configured_address(app: Application) {
         .assert_session_has("status", "Message sent");
 
     mail.assert_queued_where::<ContactMessage>(|queued| {
-        queued.has_to("srinibasbiswal02@gmail.com") && queued.mailable().email == "ana@example.com"
+        queued.has_to("adityaahmad927@gmail.com") && queued.mailable().email == "ana@example.com"
     });
 }
 

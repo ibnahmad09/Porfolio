@@ -8,6 +8,6 @@ pub struct Sentry {
 
 #[derive(Debug, Clone, Section)]
 pub struct Contact {
-    #[env("CONTACT_TO", default = "srinibasbiswal02@gmail.com")]
+    #[env("CONTACT_TO", default = "adityaahmad927@gmail.com")]
     pub to: String,
 }

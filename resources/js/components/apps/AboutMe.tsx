@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { user } from '../../data/user';
+import { usePortfolio } from '../../types/portfolio';
 import SocialLinks from '../SocialLinks';
 import ContactMe from './ContactMe';
 
@@ -11,6 +11,8 @@ type Tab = (typeof tabs)[number];
 const chipClass = 'inline-flex rounded-full bg-[#e8f1fb] px-2.5 py-0.5 text-xs font-medium text-[#005a9e]';
 
 function AboutSection() {
+    const user = usePortfolio();
+
     return (
         <section className="flex flex-col gap-4 sm:flex-row sm:items-start">
             <div className="min-w-0 flex-1">
@@ -27,24 +29,32 @@ function AboutSection() {
             <img
                 src={user.userImage}
                 alt={`${user.firstName} ${user.lastName}`}
-                className="h-28 w-28 shrink-0 rounded-full border border-gray-200 bg-gray-50 object-contain p-2 sm:h-36 sm:w-36"
+                className="h-28 w-28 shrink-0 rounded-full border border-gray-200 bg-gray-50 object-cover sm:h-36 sm:w-36"
             />
         </section>
     );
 }
 
 function ExperienceSection() {
+    const user = usePortfolio();
+
     return (
         <div className="flex flex-col gap-5">
             <h2 className="text-xl font-semibold text-gray-900">Experience</h2>
             {user.experiences.map((experience) => (
-                <div key={experience.organization} className="rounded-md border border-gray-200 p-4">
+                <div key={experience.id} className="rounded-md border border-gray-200 p-4">
                     <div className="flex items-center gap-3">
-                        <img
-                            src={experience.organizationPicture}
-                            alt=""
-                            className="h-10 w-10 shrink-0 rounded object-contain"
-                        />
+                        {experience.organizationPicture ? (
+                            <img
+                                src={experience.organizationPicture}
+                                alt=""
+                                className="h-10 w-10 shrink-0 rounded object-contain"
+                            />
+                        ) : (
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-[#0078d4]/10 text-xs font-semibold text-[#0078d4]">
+                                {experience.organization.slice(0, 2).toUpperCase()}
+                            </span>
+                        )}
                         <div>
                             <p className="font-semibold text-gray-900">{experience.organization}</p>
                             <p className="text-xs text-gray-500">
@@ -54,13 +64,12 @@ function ExperienceSection() {
                     </div>
                     <div className="mt-3 flex flex-col gap-3">
                         {experience.positions.map((position) => (
-                            <div
-                                key={`${experience.organization}-${position.positionName}`}
-                                className="border-l-2 border-[#0078d4]/40 pl-3"
-                            >
-                                <p className="text-sm font-medium text-gray-800">{position.positionName}</p>
+                            <div key={position.id} className="border-l-2 border-[#0078d4]/40 pl-3">
+                                {position.positionName && (
+                                    <p className="text-sm font-medium text-gray-800">{position.positionName}</p>
+                                )}
                                 <p className="text-xs text-gray-500">
-                                    {position.startDate} – {position.endDate}
+                                    {position.startDate} – {position.endDate || 'Present'}
                                 </p>
                                 <p className="mt-1 leading-relaxed">{position.description}</p>
                             </div>
@@ -73,12 +82,14 @@ function ExperienceSection() {
 }
 
 function EducationSection() {
+    const user = usePortfolio();
+
     return (
         <div className="flex flex-col gap-4">
             <h2 className="text-xl font-semibold text-gray-900">Education</h2>
             {user.education.map((item) => (
-                <div key={item.instituteName} className="flex gap-4 rounded-md border border-gray-200 p-4">
-                    <span className="flex h-10 w-14 shrink-0 items-center justify-center rounded-sm bg-[#0078d4]/10 text-sm font-semibold text-[#0078d4]">
+                <div key={item.id} className="flex gap-4 rounded-md border border-gray-200 p-4">
+                    <span className="flex h-10 min-w-14 shrink-0 items-center justify-center rounded-sm bg-[#0078d4]/10 px-2 text-sm font-semibold text-[#0078d4]">
                         {item.year}
                     </span>
                     <div>
@@ -92,42 +103,77 @@ function EducationSection() {
 }
 
 function ProjectsSection() {
+    const user = usePortfolio();
+
     return (
         <div className="flex flex-col gap-4">
             <h2 className="text-xl font-semibold text-gray-900">Projects</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-                {user.projects.map((project) => (
-                    <a
-                        key={project.projectName}
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group flex flex-col rounded-md border border-gray-200 p-4 transition hover:border-[#0078d4]/50 hover:shadow-md"
-                    >
-                        <span className="font-semibold text-gray-900 group-hover:text-[#0078d4]">
-                            {project.projectName}
-                        </span>
-                        <span className="mt-1 flex-1 text-sm leading-relaxed text-gray-600">{project.description}</span>
-                        <span className="mt-3 flex flex-wrap gap-1.5">
-                            {project.madeWith.map((tech) => (
-                                <span key={tech} className={chipClass}>
-                                    {tech}
+            <div className="grid gap-4 sm:grid-cols-2">
+                {user.projects.map((project) => {
+                    const cardContent = (
+                        <>
+                            {project.image && (
+                                <div className="aspect-video w-full overflow-hidden border-b border-gray-100 bg-gray-100">
+                                    <img
+                                        src={project.image}
+                                        alt={project.projectName}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                    />
+                                </div>
+                            )}
+                            <div className="flex flex-1 flex-col p-4">
+                                <span className="font-semibold text-gray-900 group-hover:text-[#0078d4]">
+                                    {project.projectName}
                                 </span>
-                            ))}
-                        </span>
-                    </a>
-                ))}
+                                <span className="mt-1 flex-1 text-sm leading-relaxed text-gray-600">
+                                    {project.description}
+                                </span>
+                                {project.madeWith.length > 0 && (
+                                    <span className="mt-3 flex flex-wrap gap-1.5">
+                                        {project.madeWith.map((tech) => (
+                                            <span key={tech} className={chipClass}>
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </span>
+                                )}
+                            </div>
+                        </>
+                    );
+
+                    const cardClass =
+                        'group flex flex-col overflow-hidden rounded-md border border-gray-200 bg-white transition hover:border-[#0078d4]/50 hover:shadow-md';
+
+                    return project.link ? (
+                        <a
+                            key={project.id}
+                            href={project.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={cardClass}
+                        >
+                            {cardContent}
+                        </a>
+                    ) : (
+                        <div key={project.id} className={cardClass}>
+                            {cardContent}
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );
 }
 
 function SkillsSection() {
+    const user = usePortfolio();
+
     return (
         <div className="flex flex-col gap-4">
             <h2 className="text-xl font-semibold text-gray-900">Skills</h2>
             {user.skills.map((group) => (
-                <div key={group.name}>
+                <div key={group.id}>
                     <p className="mb-2 text-sm font-medium text-gray-700">{group.name}</p>
                     <div className="flex flex-wrap gap-1.5">
                         {group.values.map((skill) => (
@@ -143,6 +189,8 @@ function SkillsSection() {
 }
 
 function ResumeSection() {
+    const user = usePortfolio();
+
     return (
         <div className="flex h-full flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
