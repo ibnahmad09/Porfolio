@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { user } from '../../data/user';
+import { usePortfolio } from '../../types/portfolio';
 
 interface Props {
     x: number;
@@ -9,15 +9,17 @@ interface Props {
 }
 
 const itemClass =
-    'flex w-full items-center gap-2 rounded-sm px-3 py-1.5 text-left text-sm text-white transition hover:bg-white/10';
+    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium text-white/90 transition hover:bg-white/12 hover:text-white';
 
 export default function DesktopMenu({ x, y, onContact, onClose }: Props) {
+    const user = usePortfolio();
+
     return (
         <div
             role="menu"
             style={{ left: x, top: y }}
             onClick={(event) => event.stopPropagation()}
-            className="absolute z-50 w-48 rounded-md border border-white/10 bg-[#2b2b2b]/95 py-1 text-white shadow-xl backdrop-blur"
+            className="os-blur absolute z-50 w-52 rounded-xl p-1.5 text-white"
         >
             <button
                 type="button"
@@ -27,7 +29,7 @@ export default function DesktopMenu({ x, y, onContact, onClose }: Props) {
                     window.location.reload();
                 }}
             >
-                <Icon name="refresh" className="h-4 w-4" />
+                <Icon name="refresh" className="h-4 w-4 text-blue-300" />
                 Refresh
             </button>
             <button
@@ -38,19 +40,21 @@ export default function DesktopMenu({ x, y, onContact, onClose }: Props) {
                     onContact();
                 }}
             >
-                <Icon name="mail" className="h-4 w-4" />
+                <Icon name="mail" className="h-4 w-4 text-blue-300" />
                 Contact me
             </button>
-            <a
-                href={`https://github.com/${user.gitHub}`}
-                target="_blank"
-                rel="noreferrer"
-                className={itemClass}
-                onClick={onClose}
-            >
-                <Icon name="folder" className="h-4 w-4" />
-                GitHub
-            </a>
+            {user.gitHub && (
+                <a
+                    href={user.gitHub.startsWith('http') ? user.gitHub : `https://github.com/${user.gitHub}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={itemClass}
+                    onClick={onClose}
+                >
+                    <Icon name="folder" className="h-4 w-4 text-amber-300" />
+                    GitHub
+                </a>
+            )}
         </div>
     );
 }

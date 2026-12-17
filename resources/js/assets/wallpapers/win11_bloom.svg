@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#0b1742" />
+      <stop offset="55%" stop-color="#050b21" />
+      <stop offset="100%" stop-color="#020510" />
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#3b6bff" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#1d4ed8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#020510" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="petal1" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="45%" stop-color="#3b6bff" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="petal2" x1="80%" y1="15%" x2="20%" y2="85%">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="42%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="petal3" x1="10%" y1="80%" x2="90%" y2="20%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="48%" stop-color="#4338ca" />
+      <stop offset="100%" stop-color="#0b1026" />
+    </linearGradient>
+    <linearGradient id="petal4" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#090d24" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+    <filter id="ribbonShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#01030b" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)" />
+  <ellipse cx="980" cy="530" rx="760" ry="440" fill="url(#glow)" filter="url(#softBlur)" />
+
+  <g filter="url(#ribbonShadow)">
+    <path
+      d="M 410 760 C 260 540, 420 260, 740 240 C 1020 220, 1180 60, 1380 220 C 1560 360, 1520 690, 1260 820 C 980 960, 560 980, 410 760 Z"
+      fill="url(#petal2)"
+      opacity="0.82"
+    />
+    <path
+      d="M 520 880 C 310 710, 390 420, 680 340 C 930 270, 1080 120, 1320 250 C 1540 370, 1610 660, 1400 840 C 1180 1020, 720 1040, 520 880 Z"
+      fill="url(#petal1)"
+      opacity="0.78"
+    />
+    <path
+      d="M 340 620 C 320 430, 540 280, 820 320 C 1080 360, 1250 180, 1460 350 C 1600 465, 1530 740, 1280 810 C 1010 885, 760 720, 560 770 C 430 800, 355 740, 340 620 Z"
+      fill="url(#petal3)"
+      opacity="0.72"
+    />
+    <path
+      d="M 620 490 C 670 290, 910 150, 1170 210 C 1390 260, 1490 460, 1370 650 C 1240 855, 920 910, 720 790 C 570 700, 580 650, 620 490 Z"
+      fill="url(#petal4)"
+      opacity="0.65"
+    />
+    <path
+      d="M 480 670 C 640 500, 920 470, 1180 560 C 1360 620, 1480 740, 1410 880 C 1290 990, 930 980, 690 890 C 520 825, 390 765, 480 670 Z"
+      fill="url(#petal1)"
+      opacity="0.58"
+    />
+  </g>
+</svg>

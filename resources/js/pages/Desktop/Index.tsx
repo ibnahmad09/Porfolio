@@ -60,8 +60,8 @@ export default function Index() {
         }
         setStartOpen(false);
         setMenu({
-            x: Math.min(event.clientX - rect.left, rect.width - 200),
-            y: Math.min(event.clientY - rect.top, rect.height - 130),
+            x: Math.min(event.clientX - rect.left, rect.width - 216),
+            y: Math.min(event.clientY - rect.top, rect.height - 140),
         });
     }
 
@@ -76,10 +76,12 @@ export default function Index() {
         })
         .sort((a, b) => state.windows[a.id].z - state.windows[b.id].z);
 
+    const wall = wallpapers[state.wallpaper] ?? wallpapers[0];
+
     return (
         <div
-            className="relative h-dvh w-full overflow-hidden bg-cover bg-center font-os select-none"
-            style={{ backgroundImage: `url(${wallpapers[state.wallpaper].src})` }}
+            className="relative h-dvh w-full overflow-hidden bg-[#040818] bg-cover bg-center font-os select-none"
+            style={{ backgroundImage: `url(${wall.src})` }}
         >
             <div
                 ref={desktopRef}
@@ -88,9 +90,9 @@ export default function Index() {
                     setStartOpen(false);
                     setMenu(null);
                 }}
-                className="absolute inset-x-0 top-0 bottom-12 overflow-hidden"
+                className="absolute inset-x-0 top-0 bottom-16 overflow-hidden"
             >
-                <div className="flex w-24 flex-col gap-1 p-2">
+                <div className="flex w-24 flex-col gap-1.5 p-3">
                     {apps.map((app) => (
                         <button
                             key={app.id}
@@ -99,10 +101,12 @@ export default function Index() {
                                 event.stopPropagation();
                                 openApp(app.id);
                             }}
-                            className="flex flex-col items-center gap-1 rounded-sm p-2 text-white transition hover:bg-white/15 focus:bg-white/20 focus:outline-none"
+                            className="flex flex-col items-center gap-1.5 rounded-xl p-2 text-white transition hover:bg-white/12 focus:bg-white/18 focus:outline-none"
                         >
                             <img src={app.icon} alt="" className="h-10 w-10 object-contain drop-shadow-lg" />
-                            <span className="text-center text-xs leading-tight drop-shadow-md">{app.name}</span>
+                            <span className="text-center text-[11px] font-medium leading-tight drop-shadow-md">
+                                {app.name}
+                            </span>
                         </button>
                     ))}
                 </div>
@@ -123,7 +127,10 @@ export default function Index() {
                 ))}
 
                 {startOpen && (
-                    <div className="absolute bottom-0 left-0 z-50" onClick={(event) => event.stopPropagation()}>
+                    <div
+                        className="absolute bottom-2 left-1/2 z-50 -translate-x-1/2"
+                        onClick={(event) => event.stopPropagation()}
+                    >
                         <StartMenu
                             apps={apps}
                             onOpenApp={openApp}

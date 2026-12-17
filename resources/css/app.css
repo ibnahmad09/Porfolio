@@ -11,23 +11,36 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-    --font-os: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-os: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @layer components {
     .os-window {
+        background: linear-gradient(145deg, rgb(16 24 52 / 0.78), rgb(10 14 34 / 0.84));
+        backdrop-filter: blur(28px) saturate(165%);
+        -webkit-backdrop-filter: blur(28px) saturate(165%);
+        border: 1px solid rgb(255 255 255 / 0.14);
         box-shadow:
-            0 24px 60px -12px rgb(0 0 0 / 0.55),
-            0 0 0 1px rgb(0 0 0 / 0.08);
+            0 28px 80px -12px rgb(0 0 0 / 0.72),
+            inset 0 1px 0 rgb(255 255 255 / 0.12);
     }
 
     .os-blur {
-        background-color: rgb(28 28 28 / 0.82);
-        backdrop-filter: blur(24px) saturate(140%);
+        background-color: rgb(11 16 34 / 0.74);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.55);
+    }
+
+    .os-glass-card {
+        background: rgb(255 255 255 / 0.055);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        backdrop-filter: blur(12px);
     }
 
     .os-scroll {
         scrollbar-width: thin;
-        scrollbar-color: rgb(0 0 0 / 0.25) transparent;
+        scrollbar-color: rgb(255 255 255 / 0.22) transparent;
     }
 }

@@ -7,7 +7,7 @@ interface PageProps {
 }
 
 const inputClass =
-    'w-full rounded-sm border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 outline-none transition focus:border-[#0078d4] focus:ring-1 focus:ring-[#0078d4]';
+    'w-full rounded-xl border border-white/12 bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] focus:ring-2 focus:ring-[#4f7cff]/25';
 
 export default function ContactMe() {
     const { status } = usePage<PageProps>().props;
@@ -26,22 +26,22 @@ export default function ContactMe() {
     }
 
     return (
-        <div className="mx-auto max-w-xl text-sm text-gray-700">
-            <h2 className="text-xl font-semibold text-gray-900">Contact Me</h2>
-            <p className="mt-1 text-gray-600">Have a question or want to work together? Send me a message.</p>
+        <div className="mx-auto max-w-xl p-4 text-sm text-slate-200 sm:p-5">
+            <h2 className="text-xl font-semibold text-white">Contact Me</h2>
+            <p className="mt-1 text-slate-400">Have a question or want to work together? Send me a message.</p>
 
             {typeof status === 'string' && status.length > 0 && (
                 <div
                     role="status"
-                    className="mt-4 rounded-sm border border-green-300 bg-green-50 px-3 py-2 text-sm text-green-800"
+                    className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-2.5 text-sm text-emerald-200"
                 >
                     {status}
                 </div>
             )}
 
-            <form onSubmit={submit} noValidate className="mt-4 flex flex-col gap-3">
+            <form onSubmit={submit} noValidate className="mt-5 flex flex-col gap-4">
                 <div>
-                    <label htmlFor="contact-name" className="mb-1 block text-xs font-medium text-gray-600">
+                    <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-300">
                         Name
                     </label>
                     <input
@@ -53,11 +53,11 @@ export default function ContactMe() {
                         autoComplete="name"
                         required
                     />
-                    {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                    {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
                 </div>
 
                 <div>
-                    <label htmlFor="contact-email" className="mb-1 block text-xs font-medium text-gray-600">
+                    <label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-slate-300">
                         Email
                     </label>
                     <input
@@ -69,11 +69,11 @@ export default function ContactMe() {
                         autoComplete="email"
                         required
                     />
-                    {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+                    {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
                 </div>
 
                 <div>
-                    <label htmlFor="contact-message" className="mb-1 block text-xs font-medium text-gray-600">
+                    <label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-slate-300">
                         Message
                     </label>
                     <textarea
@@ -84,14 +84,14 @@ export default function ContactMe() {
                         className={inputClass}
                         required
                     />
-                    {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+                    {errors.message && <p className="mt-1 text-xs text-rose-400">{errors.message}</p>}
                 </div>
 
                 <div>
                     <button
                         type="submit"
                         disabled={processing}
-                        className="rounded-sm bg-[#0078d4] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#106ebe] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="rounded-xl bg-[#3b6bff] px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/30 transition hover:bg-[#4d7aff] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {processing ? 'Sending...' : 'Send message'}
                     </button>

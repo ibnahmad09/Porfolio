@@ -11,8 +11,8 @@ export const apps: AppDefinition[] = [
         id: 'aboutMe',
         name: 'About Me',
         icon: aboutMeIcon,
-        width: 880,
-        height: 580,
+        width: 960,
+        height: 600,
         component: AboutMe,
     },
     {
