@@ -27,8 +27,8 @@ export default function ContactMe() {
 
     return (
         <div className="mx-auto max-w-xl p-4 text-sm text-slate-200 sm:p-5">
-            <h2 className="text-xl font-semibold text-white">Contact Me</h2>
-            <p className="mt-1 text-slate-400">Have a question or want to work together? Send me a message.</p>
+            <h2 className="text-xl font-semibold text-white">Hubungi Saya</h2>
+            <p className="mt-1 text-slate-400">Punya pertanyaan atau kerjasama? kirim sebuah pesan ke saya?</p>
 
             {typeof status === 'string' && status.length > 0 && (
                 <div
@@ -42,7 +42,7 @@ export default function ContactMe() {
             <form onSubmit={submit} noValidate className="mt-5 flex flex-col gap-4">
                 <div>
                     <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Name
+                        Nama
                     </label>
                     <input
                         id="contact-name"
@@ -74,7 +74,7 @@ export default function ContactMe() {
 
                 <div>
                     <label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Message
+                        Pesan
                     </label>
                     <textarea
                         id="contact-message"

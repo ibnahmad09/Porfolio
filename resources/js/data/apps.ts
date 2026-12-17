@@ -9,7 +9,7 @@ import type { AppDefinition } from '../types/os';
 export const apps: AppDefinition[] = [
     {
         id: 'aboutMe',
-        name: 'About Me',
+        name: 'Tentang Saya',
         icon: aboutMeIcon,
         width: 960,
         height: 600,
@@ -17,7 +17,7 @@ export const apps: AppDefinition[] = [
     },
     {
         id: 'contact',
-        name: 'Contact Me',
+        name: 'Hubungi Saya',
         icon: mailIcon,
         width: 560,
         height: 620,
@@ -25,7 +25,7 @@ export const apps: AppDefinition[] = [
     },
     {
         id: 'settings',
-        name: 'Settings',
+        name: 'Pengaturan',
         icon: settingsIcon,
         width: 660,
         height: 520,

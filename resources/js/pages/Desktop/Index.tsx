@@ -4,6 +4,7 @@ import { apps } from '../../data/apps';
 import { wallpapers } from '../../data/wallpapers';
 import type { AppId } from '../../types/os';
 import DesktopMenu from './DesktopMenu';
+import DesktopWidgets from './DesktopWidgets';
 import LockScreen from './LockScreen';
 import StartMenu from './StartMenu';
 import Taskbar from './Taskbar';
@@ -110,6 +111,8 @@ export default function Index() {
                         </button>
                     ))}
                 </div>
+
+                <DesktopWidgets />
 
                 {visibleWindows.map((app) => (
                     <Window
