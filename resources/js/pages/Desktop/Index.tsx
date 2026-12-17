@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 
+import DesktopBackground from '../../components/DesktopBackground';
 import { apps } from '../../data/apps';
-import { wallpapers } from '../../data/wallpapers';
 import type { AppId } from '../../types/os';
 import DesktopMenu from './DesktopMenu';
 import DesktopWidgets from './DesktopWidgets';
@@ -77,13 +77,9 @@ export default function Index() {
         })
         .sort((a, b) => state.windows[a.id].z - state.windows[b.id].z);
 
-    const wall = wallpapers[state.wallpaper] ?? wallpapers[0];
-
     return (
-        <div
-            className="relative h-dvh w-full overflow-hidden bg-[#040818] bg-cover bg-center font-os select-none"
-            style={{ backgroundImage: `url(${wall.src})` }}
-        >
+        <div className="relative h-dvh w-full overflow-hidden bg-[#101840] font-os select-none">
+            <DesktopBackground wallpaper={state.wallpaper} />
             <div
                 ref={desktopRef}
                 onContextMenu={handleDesktopContextMenu}

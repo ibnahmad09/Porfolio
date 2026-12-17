@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import logoDark from '../../assets/base/logo-dark.ico';
 import { usePortfolio } from '../../types/portfolio';
 import { Icon, type IconName } from '../Icon';
 import SocialLinks from '../SocialLinks';
@@ -310,7 +311,10 @@ export default function AboutMe() {
     return (
         <div className="flex h-full min-h-0 text-slate-100">
             <nav className="hidden w-52 shrink-0 flex-col overflow-y-auto border-r border-white/10 bg-black/25 p-3 md:flex">
-                <p className="px-2.5 pb-3 text-sm font-semibold tracking-tight text-white">Portfolio</p>
+                <div className="flex items-center gap-2.5 px-2.5 pb-3">
+                    <img src={logoDark} alt="Logo" className="h-7 w-7 rounded-lg object-contain" />
+                    <p className="text-sm font-semibold tracking-tight text-white">Portfolio</p>
+                </div>
 
                 <p className="mb-1.5 px-2.5 text-[11px] font-medium text-white/40">Overview</p>
                 <ul className="flex flex-col gap-0.5">

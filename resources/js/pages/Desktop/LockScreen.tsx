@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 
+import DesktopBackground from '../../components/DesktopBackground';
 import { Icon } from '../../components/Icon';
 import SocialLinks from '../../components/SocialLinks';
-import { wallpapers } from '../../data/wallpapers';
 import { usePortfolio } from '../../types/portfolio';
 
 export default function LockScreen({ wallpaper, onUnlock }: { wallpaper: number; onUnlock: () => void }) {
@@ -21,14 +21,10 @@ export default function LockScreen({ wallpaper, onUnlock }: { wallpaper: number;
         onUnlock();
     }
 
-    const wall = wallpapers[wallpaper] ?? wallpapers[0];
-
     return (
-        <div
-            className="relative h-dvh w-full overflow-hidden bg-[#040818] bg-cover bg-center font-os text-white select-none"
-            style={{ backgroundImage: `url(${wall.src})` }}
-        >
-            <div className="absolute inset-0 bg-[#040818]/40 backdrop-blur-[4px]" />
+        <div className="relative h-dvh w-full overflow-hidden bg-[#101840] font-os text-white select-none">
+            <DesktopBackground wallpaper={wallpaper} />
+            <div className="absolute inset-0 bg-[#040818]/35 backdrop-blur-[4px]" />
 
             <div className="relative z-10 flex h-full flex-col items-center justify-between px-6 py-10">
                 <div className="text-center drop-shadow-md">

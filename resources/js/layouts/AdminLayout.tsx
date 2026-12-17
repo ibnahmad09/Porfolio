@@ -1,6 +1,8 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState, type ReactNode } from 'react';
 
+import logoLight from '../assets/base/logo-light.ico';
+
 interface SharedProps {
     status?: string | null;
     auth?: {
@@ -43,8 +45,9 @@ export default function AdminLayout({ title, children }: { title: string; childr
                     ].join(' ')}
                 >
                     <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-                        <Link href="/admin" className="text-base font-semibold tracking-tight text-slate-900">
-                            Portfolio Admin
+                        <Link href="/admin" className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900">
+                            <img src={logoLight} alt="Logo" className="h-8 w-8 rounded-lg object-contain" />
+                            <span>Portfolio Admin</span>
                         </Link>
                         <button
                             type="button"
