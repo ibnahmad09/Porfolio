@@ -575,8 +575,20 @@ function EducationSection() {
     );
 }
 
-function ProjectsSection({ search, view }: { search: string; view: 'grid' | 'list' }) {
+function ProjectsSection({
+    search,
+    view,
+    showDetails,
+    maximized = false,
+}: {
+    search: string;
+    view: 'grid' | 'list';
+    showDetails: boolean;
+    maximized?: boolean;
+}) {
     const user = usePortfolio();
+    const [selectedProjectId, setSelectedProjectId] = useState<number | null>(user.projects[0]?.id ?? null);
+
     const query = search.trim().toLowerCase();
     const filtered = query
         ? user.projects.filter(
@@ -595,93 +607,213 @@ function ProjectsSection({ search, view }: { search: string; view: 'grid' | 'lis
         );
     }
 
+    const selectedProject = filtered.find((p) => p.id === selectedProjectId) ?? filtered[0] ?? null;
+
+    const gridClass =
+        view === 'grid'
+            ? showDetails
+                ? maximized
+                    ? 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
+                    : 'grid gap-4 sm:grid-cols-2'
+                : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+            : 'flex flex-col gap-3';
+
     return (
-        <div className={view === 'grid' ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-3'}>
-            {filtered.map((project) => {
-                const cardContent =
-                    view === 'grid' ? (
-                        <>
-                            {project.image ? (
-                                <div className="aspect-video w-full overflow-hidden border-b border-white/10 bg-black/30">
-                                    <img
-                                        src={project.image}
-                                        alt={project.projectName}
-                                        loading="lazy"
-                                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                                    />
-                                </div>
+        <div className="flex flex-col gap-4 lg:flex-row">
+            <div className="min-w-0 flex-1">
+                <div className={gridClass}>
+                    {filtered.map((project) => {
+                        const isSelected = selectedProject?.id === project.id;
+
+                        const cardContent =
+                            view === 'grid' ? (
+                                <>
+                                    {project.image ? (
+                                        <div className="aspect-video w-full overflow-hidden border-b border-white/10 bg-black/30">
+                                            <img
+                                                src={project.image}
+                                                alt={project.projectName}
+                                                loading="lazy"
+                                                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div className="flex aspect-video w-full items-center justify-center border-b border-white/10 bg-gradient-to-br from-[#1d3575]/60 to-[#0d1530]/80">
+                                            <Icon name="folder" className="h-9 w-9 text-amber-300/70" />
+                                        </div>
+                                    )}
+                                    <div className="flex flex-1 flex-col p-3.5 text-left">
+                                        <span className="line-clamp-1 text-sm font-semibold text-white group-hover:text-blue-300">
+                                            {project.projectName}
+                                        </span>
+                                        <span className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-300/85">
+                                            {project.description}
+                                        </span>
+                                        {project.madeWith.length > 0 && (
+                                            <span className="mt-3 flex flex-wrap gap-1.5">
+                                                {project.madeWith.map((tech) => (
+                                                    <span key={tech} className={chipClass}>
+                                                        {tech}
+                                                    </span>
+                                                ))}
+                                            </span>
+                                        )}
+                                    </div>
+                                </>
                             ) : (
-                                <div className="flex aspect-video w-full items-center justify-center border-b border-white/10 bg-gradient-to-br from-[#1d3575]/60 to-[#0d1530]/80">
-                                    <Icon name="folder" className="h-9 w-9 text-amber-300/70" />
-                                </div>
-                            )}
-                            <div className="flex flex-1 flex-col p-3.5">
-                                <span className="line-clamp-1 text-sm font-semibold text-white group-hover:text-blue-300">
-                                    {project.projectName}
-                                </span>
-                                <span className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-300/85">
-                                    {project.description}
-                                </span>
-                                {project.madeWith.length > 0 && (
-                                    <span className="mt-3 flex flex-wrap gap-1.5">
+                                <div className="flex items-center gap-4 p-3 text-left">
+                                    {project.image ? (
+                                        <img
+                                            src={project.image}
+                                            alt={project.projectName}
+                                            loading="lazy"
+                                            className="h-14 w-24 shrink-0 rounded-lg border border-white/10 object-cover"
+                                        />
+                                    ) : (
+                                        <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06]">
+                                            <Icon name="folder" className="h-6 w-6 text-amber-300/80" />
+                                        </div>
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate text-sm font-semibold text-white group-hover:text-blue-300">
+                                            {project.projectName}
+                                        </p>
+                                        <p className="mt-0.5 line-clamp-1 text-xs text-slate-300/80">
+                                            {project.description}
+                                        </p>
+                                    </div>
+                                    <div className="hidden shrink-0 flex-wrap gap-1 sm:flex">
                                         {project.madeWith.map((tech) => (
                                             <span key={tech} className={chipClass}>
                                                 {tech}
                                             </span>
                                         ))}
-                                    </span>
+                                    </div>
+                                </div>
+                            );
+
+                        return (
+                            <button
+                                key={project.id}
+                                type="button"
+                                onClick={() => setSelectedProjectId(project.id)}
+                                onDoubleClick={() => {
+                                    if (project.link) {
+                                        window.open(project.link, '_blank', 'noopener,noreferrer');
+                                    }
+                                }}
+                                aria-pressed={isSelected}
+                                className={[
+                                    'os-glass-card group flex flex-col overflow-hidden rounded-xl text-left transition hover:border-blue-400/45 hover:bg-white/[0.09] hover:shadow-lg hover:shadow-blue-950/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400',
+                                    isSelected && showDetails
+                                        ? 'border-blue-400/60 bg-white/[0.11] ring-1 ring-blue-400/35'
+                                        : '',
+                                ].join(' ')}
+                            >
+                                {cardContent}
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {showDetails && (
+                <aside className="os-glass-card flex w-full shrink-0 flex-col gap-4 self-start rounded-2xl p-4 lg:sticky lg:top-0 lg:w-72">
+                    {selectedProject ? (
+                        <>
+                            <div className="overflow-hidden rounded-xl border border-white/10 bg-black/25">
+                                {selectedProject.image ? (
+                                    <div className="aspect-video w-full overflow-hidden bg-black/30">
+                                        <img
+                                            src={selectedProject.image}
+                                            alt={selectedProject.projectName}
+                                            className="h-full w-full object-cover"
+                                        />
+                                    </div>
+                                ) : (
+                                    <div className="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-[#1d3575]/60 to-[#0d1530]/80">
+                                        <Win11Icon name="folder" className="h-12 w-12" />
+                                    </div>
                                 )}
+                                <div className="p-3.5 text-center">
+                                    <h4 className="text-sm font-semibold text-white">{selectedProject.projectName}</h4>
+                                    <p className="mt-0.5 text-[11px] text-slate-400">
+                                        {selectedProject.madeWith.length > 0
+                                            ? `${selectedProject.madeWith.length} teknologi`
+                                            : 'Proyek Portofolio'}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {selectedProject.link ? (
+                                <a
+                                    href={selectedProject.link}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#3b6bff] px-3 py-2 text-xs font-medium text-white shadow-md shadow-blue-600/30 transition hover:bg-[#4d7aff]"
+                                >
+                                    <span>Kunjungi Proyek</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            ) : (
+                                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-xs text-slate-400">
+                                    Tautan proyek tidak tersedia
+                                </div>
+                            )}
+
+                            <div>
+                                <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                                    Deskripsi
+                                </p>
+                                <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                                    {selectedProject.description}
+                                </p>
+                            </div>
+
+                            {selectedProject.madeWith.length > 0 && (
+                                <div className="border-t border-white/10 pt-3">
+                                    <p className="mb-2 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                                        Teknologi
+                                    </p>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {selectedProject.madeWith.map((tech) => (
+                                            <span key={tech} className={chipClass}>
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="border-t border-white/10 pt-3 text-xs">
+                                <p className="mb-2 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                                    Detail Proyek
+                                </p>
+                                <dl className="flex flex-col gap-1.5">
+                                    <div className="flex justify-between gap-2">
+                                        <dt className="text-slate-400">Teknologi</dt>
+                                        <dd className="font-medium text-slate-200">
+                                            {selectedProject.madeWith.length} item
+                                        </dd>
+                                    </div>
+                                    <div className="flex justify-between gap-2">
+                                        <dt className="text-slate-400">Tautan</dt>
+                                        <dd className="font-medium text-slate-200">
+                                            {selectedProject.link ? 'Tersedia' : 'Tidak ada'}
+                                        </dd>
+                                    </div>
+                                    <div className="flex justify-between gap-2">
+                                        <dt className="text-slate-400">Lokasi</dt>
+                                        <dd className="truncate font-medium text-slate-200">Portfolio\Projects</dd>
+                                    </div>
+                                </dl>
                             </div>
                         </>
                     ) : (
-                        <div className="flex items-center gap-4 p-3">
-                            {project.image ? (
-                                <img
-                                    src={project.image}
-                                    alt={project.projectName}
-                                    loading="lazy"
-                                    className="h-14 w-24 shrink-0 rounded-lg border border-white/10 object-cover"
-                                />
-                            ) : (
-                                <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06]">
-                                    <Icon name="folder" className="h-6 w-6 text-amber-300/80" />
-                                </div>
-                            )}
-                            <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm font-semibold text-white group-hover:text-blue-300">
-                                    {project.projectName}
-                                </p>
-                                <p className="mt-0.5 line-clamp-1 text-xs text-slate-300/80">{project.description}</p>
-                            </div>
-                            <div className="hidden shrink-0 flex-wrap gap-1 sm:flex">
-                                {project.madeWith.map((tech) => (
-                                    <span key={tech} className={chipClass}>
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    );
-
-                const cardClass =
-                    'os-glass-card group flex flex-col overflow-hidden rounded-xl transition hover:border-blue-400/45 hover:bg-white/[0.09] hover:shadow-lg hover:shadow-blue-950/50';
-
-                return project.link ? (
-                    <a
-                        key={project.id}
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={cardClass}
-                    >
-                        {cardContent}
-                    </a>
-                ) : (
-                    <div key={project.id} className={cardClass}>
-                        {cardContent}
-                    </div>
-                );
-            })}
+                        <p className="text-xs text-slate-400">Pilih proyek untuk melihat detail.</p>
+                    )}
+                </aside>
+            )}
         </div>
     );
 }
@@ -706,6 +838,7 @@ export default function AboutMe({ state }: AppProps) {
     const [activeTab, setActiveTab] = useState<Tab>('About Me');
     const [search, setSearch] = useState('');
     const [projectView, setProjectView] = useState<'grid' | 'list'>('grid');
+    const [projectsShowDetails, setProjectsShowDetails] = useState(true);
     const [skillsSearch, setSkillsSearch] = useState('');
     const [skillsShowDetails, setSkillsShowDetails] = useState(true);
     const [skillsOpenCategory, setSkillsOpenCategory] = useState<{ id: number; fileName: string } | null>(null);
@@ -844,19 +977,35 @@ export default function AboutMe({ state }: AppProps) {
 
                     <div className="flex items-center gap-2">
                         {activeTab === 'Projects' && (
-                            <div className="relative">
-                                <Icon
-                                    name="search"
-                                    className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
-                                />
-                                <input
-                                    type="text"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Search"
-                                    className="w-36 rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-48 focus:border-[#4f7cff]"
-                                />
-                            </div>
+                            <>
+                                <div className="relative">
+                                    <Icon
+                                        name="search"
+                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                    />
+                                    <input
+                                        type="text"
+                                        value={search}
+                                        onChange={(e) => setSearch(e.target.value)}
+                                        placeholder="Search"
+                                        className="w-36 rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-48 focus:border-[#4f7cff]"
+                                    />
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setProjectsShowDetails((v) => !v)}
+                                    aria-pressed={projectsShowDetails}
+                                    className={[
+                                        'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                        projectsShowDetails
+                                            ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
+                                            : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
+                                    ].join(' ')}
+                                >
+                                    Details
+                                </button>
+                            </>
                         )}
 
                         {activeTab === 'Skills' && (
@@ -907,7 +1056,14 @@ export default function AboutMe({ state }: AppProps) {
                     {activeTab === 'About Me' && <AboutSection onNavigate={setActiveTab} />}
                     {activeTab === 'Experience' && <ExperienceSection />}
                     {activeTab === 'Education' && <EducationSection />}
-                    {activeTab === 'Projects' && <ProjectsSection search={search} view={projectView} />}
+                    {activeTab === 'Projects' && (
+                        <ProjectsSection
+                            search={search}
+                            view={projectView}
+                            showDetails={projectsShowDetails}
+                            maximized={maximized}
+                        />
+                    )}
                     {activeTab === 'Skills' && (
                         <SkillsExplorer
                             maximized={maximized}
