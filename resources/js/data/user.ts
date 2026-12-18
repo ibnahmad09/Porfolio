@@ -276,7 +276,7 @@ export const user: User = {
     skills: [
         {
             name: 'Keahlian Bahasa Pemograman dan Framework',
-            values: ['Next.js', 'JavaScript', 'Node', 'Laravel', 'Java', 'Firebase', 'HTML', 'CSS', 'Git'],
+            values: ['Next.js', 'JavaScript', 'node', 'Laravel', 'HTML', 'CSS', 'Git'],
         },
         {
             name: 'Keahlian Tools Editing',

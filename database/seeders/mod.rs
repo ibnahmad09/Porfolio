@@ -257,8 +257,6 @@ async fn seed_skill_groups() -> laravel::Result<()> {
                 "JavaScript",
                 "Node",
                 "Laravel",
-                "Java",
-                "Firebase",
                 "HTML",
                 "CSS",
                 "Git",
