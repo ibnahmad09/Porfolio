@@ -27,6 +27,190 @@ const tabMeta: Record<Tab, { icon: IconName; color: string; group: 'Overview' | 
 const chipClass =
     'inline-flex rounded-full border border-blue-400/25 bg-[#3b6bff]/20 px-2.5 py-0.5 text-[11px] font-medium text-blue-100';
 
+type Win11IconName =
+    | 'folder'
+    | 'briefcase'
+    | 'skills'
+    | 'education'
+    | 'university'
+    | 'calendar'
+    | 'account'
+    | 'location';
+
+function Win11Icon({ name, className = 'h-9 w-9' }: { name: Win11IconName; className?: string }) {
+    switch (name) {
+        case 'folder':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_folder_back" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#f5b82e" />
+                            <stop offset="100%" stopColor="#d98a00" />
+                        </linearGradient>
+                        <linearGradient id="w11_folder_front" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#ffe17d" />
+                            <stop offset="55%" stopColor="#fbc740" />
+                            <stop offset="100%" stopColor="#e5a210" />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M5 13.5A4.5 4.5 0 0 1 9.5 9h9.2a3.5 3.5 0 0 1 2.47 1.02L24 12.8h14.5A4.5 4.5 0 0 1 43 17.3v2.2H5v-6Z"
+                        fill="url(#w11_folder_back)"
+                    />
+                    <rect x="4" y="16" width="40" height="24" rx="4.5" fill="url(#w11_folder_front)" />
+                    <path
+                        d="M8.5 16h31A4.5 4.5 0 0 1 44 20.5v1a4.5 4.5 0 0 0-4.5-4.5h-31A4.5 4.5 0 0 0 4 21.5v-1A4.5 4.5 0 0 1 8.5 16Z"
+                        fill="#fff7d6"
+                        fillOpacity="0.65"
+                    />
+                </svg>
+            );
+        case 'briefcase':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_brief_body" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#34d399" />
+                            <stop offset="100%" stopColor="#059669" />
+                        </linearGradient>
+                        <linearGradient id="w11_brief_top" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#6ee7b7" />
+                            <stop offset="100%" stopColor="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M17 14v-2.5A3.5 3.5 0 0 1 20.5 8h7A3.5 3.5 0 0 1 31 11.5V14"
+                        fill="none"
+                        stroke="#6ee7b7"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                    />
+                    <rect x="5" y="14" width="38" height="26" rx="5" fill="url(#w11_brief_body)" />
+                    <path d="M5 19a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v4.5a3.5 3.5 0 0 1-3.5 3.5h-31A3.5 3.5 0 0 1 5 23.5V19Z" fill="url(#w11_brief_top)" />
+                    <rect x="20" y="23.5" width="8" height="5" rx="2" fill="#ecfdf5" />
+                </svg>
+            );
+        case 'skills':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_sk_1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#60a5fa" />
+                            <stop offset="100%" stopColor="#2563eb" />
+                        </linearGradient>
+                        <linearGradient id="w11_sk_2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#38bdf8" />
+                            <stop offset="100%" stopColor="#0284c7" />
+                        </linearGradient>
+                        <linearGradient id="w11_sk_3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#a78bfa" />
+                            <stop offset="100%" stopColor="#6d28d9" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="7" y="7" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_2)" />
+                    <rect x="25.5" y="7" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_1)" />
+                    <rect x="7" y="25.5" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_1)" />
+                    <rect x="25.5" y="25.5" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_3)" />
+                    <path d="M12.5 14.75h4.5m-2.25-2.25v4.5" stroke="#e0f2fe" strokeWidth="2.2" strokeLinecap="round" />
+                    <path d="M30.5 33.25h5.5" stroke="#ede9fe" strokeWidth="2.2" strokeLinecap="round" />
+                </svg>
+            );
+        case 'education':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_edu_top" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#a78bfa" />
+                            <stop offset="100%" stopColor="#6d28d9" />
+                        </linearGradient>
+                        <linearGradient id="w11_edu_base" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#7c3aed" />
+                            <stop offset="100%" stopColor="#4c1d95" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 22v9.5c0 3 5.4 6.5 12 6.5s12-3.5 12-6.5V22l-12 5.5L12 22Z" fill="url(#w11_edu_base)" />
+                    <path d="M24 10 4 19l20 9 20-9-20-9Z" fill="url(#w11_edu_top)" />
+                    <path d="M40 20.5v10" stroke="#fbbf24" strokeWidth="2.6" strokeLinecap="round" />
+                    <circle cx="40" cy="32" r="2.5" fill="#fbbf24" />
+                </svg>
+            );
+        case 'university':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_uni_roof" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#60a5fa" />
+                            <stop offset="100%" stopColor="#2563eb" />
+                        </linearGradient>
+                        <linearGradient id="w11_uni_body" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#dbeafe" />
+                            <stop offset="100%" stopColor="#93c5fd" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M24 7 6 16.5a1.5 1.5 0 0 0 .7 2.8h34.6a1.5 1.5 0 0 0 .7-2.8L24 7Z" fill="url(#w11_uni_roof)" />
+                    <rect x="10" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
+                    <rect x="21.5" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
+                    <rect x="33" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
+                    <rect x="6" y="35" width="36" height="5" rx="2" fill="url(#w11_uni_roof)" />
+                </svg>
+            );
+        case 'calendar':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_cal_head" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#38bdf8" />
+                            <stop offset="100%" stopColor="#0284c7" />
+                        </linearGradient>
+                        <linearGradient id="w11_cal_body" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#f0f9ff" />
+                            <stop offset="100%" stopColor="#bae6fd" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="6" y="10" width="36" height="32" rx="5" fill="url(#w11_cal_body)" />
+                    <path d="M6 15a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v5H6v-5Z" fill="url(#w11_cal_head)" />
+                    <rect x="14" y="6" width="3.5" height="8" rx="1.75" fill="#e0f2fe" />
+                    <rect x="30.5" y="6" width="3.5" height="8" rx="1.75" fill="#e0f2fe" />
+                    <rect x="13" y="25" width="6" height="5" rx="1.5" fill="#0284c7" />
+                    <rect x="21" y="25" width="6" height="5" rx="1.5" fill="#7dd3fc" />
+                    <rect x="29" y="25" width="6" height="5" rx="1.5" fill="#7dd3fc" />
+                    <rect x="13" y="32.5" width="6" height="5" rx="1.5" fill="#7dd3fc" />
+                    <rect x="21" y="32.5" width="6" height="5" rx="1.5" fill="#7dd3fc" />
+                </svg>
+            );
+        case 'account':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_acc_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#4cc2ff" />
+                            <stop offset="100%" stopColor="#1d4ed8" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="24" cy="24" r="20" fill="url(#w11_acc_bg)" />
+                    <circle cx="24" cy="18.5" r="6.5" fill="#eff6ff" />
+                    <path d="M12.5 36.2c2.2-5.2 6.4-8.2 11.5-8.2s9.3 3 11.5 8.2a17.8 17.8 0 0 1-23 0Z" fill="#eff6ff" />
+                </svg>
+            );
+        case 'location':
+            return (
+                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+                    <defs>
+                        <linearGradient id="w11_loc" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#fb7185" />
+                            <stop offset="100%" stopColor="#e11d48" />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M24 6c-8.28 0-15 6.55-15 14.63C9 31.1 24 43 24 43s15-11.9 15-22.37C39 12.55 32.28 6 24 6Z"
+                        fill="url(#w11_loc)"
+                    />
+                    <circle cx="24" cy="20.5" r="5.5" fill="#fff1f2" />
+                </svg>
+            );
+    }
+}
+
 function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
     const user = usePortfolio();
     const [photoPreviewOpen, setPhotoPreviewOpen] = useState(false);
@@ -50,50 +234,47 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
         label: string;
         count: string;
         tab: Tab;
-        icon: IconName;
-        accent: string;
+        icon: Win11IconName;
     }[] = [
         {
             label: 'Proyek',
             count: `${user.projects.length} item`,
             tab: 'Projects',
             icon: 'folder',
-            accent: 'bg-amber-400/15 text-amber-300 border-amber-400/20',
         },
         {
             label: 'Pengalaman',
             count: `${user.experiences.length} peran`,
             tab: 'Experience',
             icon: 'briefcase',
-            accent: 'bg-emerald-400/15 text-emerald-300 border-emerald-400/20',
         },
         {
             label: 'Keterampilan',
             count: `${user.skills.length} kelompok`,
             tab: 'Skills',
-            icon: 'sparkles',
-            accent: 'bg-sky-400/15 text-sky-300 border-sky-400/20',
+            icon: 'skills',
         },
     ];
 
-    const personalInfo = [
+    const personalInfo: {
+        label: string;
+        value: string;
+        icon: Win11IconName;
+    }[] = [
         {
             label: 'Pendidikan',
             value: 'Sistem Informasi',
-            icon: 'graduation' as IconName,
-            accent: 'bg-violet-400/15 text-violet-300 border-violet-400/20',
+            icon: 'education',
         },
         {
             label: 'Universitas',
             value: 'USTI Pekanbaru',
-            icon: 'briefcase' as IconName,
-            accent: 'bg-blue-400/15 text-blue-300 border-blue-400/20',
+            icon: 'university',
         },
         {
             label: 'Kelulusan',
             value: '2025',
-            icon: 'check' as IconName,
-            accent: 'bg-cyan-400/15 text-cyan-300 border-cyan-400/20',
+            icon: 'calendar',
         },
     ];
 
@@ -156,7 +337,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
 
                     <div className="min-w-0 flex-1">
                         <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-[#3b6bff]/15 px-2.5 py-0.5 text-[11px] font-medium text-blue-200">
-                            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                            <Icon name="windows11" className="h-3 w-3" />
                             Profil Pengguna
                         </div>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">
@@ -166,11 +347,11 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
 
                         <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                             <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">
-                                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                                <Win11Icon name="location" className="h-4 w-4" />
                                 Indonesia
                             </span>
                             <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">
-                                <Icon name="graduation" className="h-3.5 w-3.5 text-blue-300" />
+                                <Win11Icon name="calendar" className="h-4 w-4" />
                                 Lulusan 2025
                             </span>
                         </div>
@@ -181,10 +362,8 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
             {/* 2. Pendahuluan */}
             <section className="os-glass-card rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <div className="flex items-center gap-2.5">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-400/25 bg-[#3b6bff]/15 text-blue-300">
-                            <Icon name="user" className="h-4 w-4" />
-                        </span>
+                    <div className="flex items-center gap-3">
+                        <Win11Icon name="account" className="h-8 w-8 shrink-0 drop-shadow-sm" />
                         <div>
                             <h3 className="text-sm font-semibold text-white">Pendahuluan</h3>
                             <p className="text-[11px] text-slate-400">Ringkasan singkat mengenai latar belakang dan minat</p>
@@ -216,11 +395,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
                             key={item.label}
                             className="os-glass-card flex items-center gap-3.5 rounded-xl px-4 py-3.5 transition duration-200 hover:border-blue-400/35 hover:bg-white/[0.08]"
                         >
-                            <span
-                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${item.accent}`}
-                            >
-                                <Icon name={item.icon} className="h-4.5 w-4.5" />
-                            </span>
+                            <Win11Icon name={item.icon} className="h-9 w-9 shrink-0 drop-shadow-sm" />
                             <div className="min-w-0">
                                 <p className="text-[11px] text-slate-400">{item.label}</p>
                                 <p className="truncate text-sm font-medium text-white">{item.value}</p>
@@ -242,11 +417,10 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
                             className="os-glass-card group flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition duration-200 hover:border-blue-400/45 hover:bg-white/[0.09] hover:shadow-lg hover:shadow-blue-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                         >
                             <div className="flex min-w-0 items-center gap-3">
-                                <span
-                                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition duration-200 group-hover:scale-105 ${item.accent}`}
-                                >
-                                    <Icon name={item.icon} className="h-5 w-5" />
-                                </span>
+                                <Win11Icon
+                                    name={item.icon}
+                                    className="h-10 w-10 shrink-0 drop-shadow-sm transition duration-200 group-hover:scale-105"
+                                />
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-medium text-white group-hover:text-blue-200">
                                         {item.label}
@@ -532,6 +706,9 @@ export default function AboutMe({ state }: AppProps) {
     const [activeTab, setActiveTab] = useState<Tab>('About Me');
     const [search, setSearch] = useState('');
     const [projectView, setProjectView] = useState<'grid' | 'list'>('grid');
+    const [skillsSearch, setSkillsSearch] = useState('');
+    const [skillsShowDetails, setSkillsShowDetails] = useState(true);
+    const [skillsOpenCategory, setSkillsOpenCategory] = useState<{ id: number; fileName: string } | null>(null);
 
     const overviewTabs = tabs.filter((tab) => tabMeta[tab].group === 'Overview');
     const connectTabs = tabs.filter((tab) => tabMeta[tab].group === 'Connect');
@@ -634,10 +811,35 @@ export default function AboutMe({ state }: AppProps) {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="flex min-w-0 items-center gap-1.5 text-xs text-slate-400">
+                        {activeTab === 'Skills' && skillsOpenCategory && (
+                            <button
+                                type="button"
+                                onClick={() => setSkillsOpenCategory(null)}
+                                aria-label="Kembali ke daftar kategori"
+                                title="Kembali ke daftar kategori"
+                                className="mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/80 transition hover:bg-white/10 hover:text-white"
+                            >
+                                <Icon name="chevronLeft" className="h-3.5 w-3.5" />
+                            </button>
+                        )}
                         <span>Portfolio</span>
-                        <Icon name="chevronRight" className="h-3.5 w-3.5 text-white/35" />
-                        <span className="font-medium text-white">{activeTab}</span>
+                        <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
+                        {activeTab === 'Skills' && skillsOpenCategory ? (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setSkillsOpenCategory(null)}
+                                    className="rounded px-1 py-0.5 transition hover:bg-white/10 hover:text-white"
+                                >
+                                    Skills
+                                </button>
+                                <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
+                                <span className="truncate font-medium text-white">{skillsOpenCategory.fileName}</span>
+                            </>
+                        ) : (
+                            <span className="font-medium text-white">{activeTab}</span>
+                        )}
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -657,6 +859,38 @@ export default function AboutMe({ state }: AppProps) {
                             </div>
                         )}
 
+                        {activeTab === 'Skills' && (
+                            <>
+                                <div className="relative">
+                                    <Icon
+                                        name="search"
+                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                    />
+                                    <input
+                                        type="text"
+                                        value={skillsSearch}
+                                        onChange={(e) => setSkillsSearch(e.target.value)}
+                                        placeholder="Cari kategori atau skill..."
+                                        className="w-44 rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-56 focus:border-[#4f7cff]"
+                                    />
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setSkillsShowDetails((v) => !v)}
+                                    aria-pressed={skillsShowDetails}
+                                    className={[
+                                        'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                        skillsShowDetails
+                                            ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
+                                            : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
+                                    ].join(' ')}
+                                >
+                                    Details
+                                </button>
+                            </>
+                        )}
+
                         {activeTab === 'Resume' && (
                             <a
                                 href={user.resume}
@@ -674,7 +908,16 @@ export default function AboutMe({ state }: AppProps) {
                     {activeTab === 'Experience' && <ExperienceSection />}
                     {activeTab === 'Education' && <EducationSection />}
                     {activeTab === 'Projects' && <ProjectsSection search={search} view={projectView} />}
-                    {activeTab === 'Skills' && <SkillsExplorer maximized={maximized} />}
+                    {activeTab === 'Skills' && (
+                        <SkillsExplorer
+                            maximized={maximized}
+                            search={skillsSearch}
+                            showDetails={skillsShowDetails}
+                            onShowDetailsChange={setSkillsShowDetails}
+                            openCategoryId={skillsOpenCategory?.id ?? null}
+                            onOpenCategoryChange={setSkillsOpenCategory}
+                        />
+                    )}
                     {activeTab === 'Resume' && <ResumeSection />}
                     {activeTab === 'Contact Me' && <ContactMe />}
                 </div>

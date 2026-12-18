@@ -308,15 +308,28 @@ function findMatchingProjects(projects: Project[], skillName: string): Project[]
     );
 }
 
-export default function SkillsExplorer({ maximized = false }: { maximized?: boolean }) {
+export interface SkillsExplorerProps {
+    maximized?: boolean;
+    search: string;
+    showDetails: boolean;
+    onShowDetailsChange: (show: boolean) => void;
+    openCategoryId: number | null;
+    onOpenCategoryChange: (category: { id: number; fileName: string } | null) => void;
+}
+
+export default function SkillsExplorer({
+    maximized = false,
+    search,
+    showDetails,
+    onShowDetailsChange: setShowDetails,
+    openCategoryId,
+    onOpenCategoryChange,
+}: SkillsExplorerProps) {
     const user = usePortfolio();
     const categories = useMemo(() => user.skills.map(mapCategory), [user.skills]);
 
-    const [openCategoryId, setOpenCategoryId] = useState<number | null>(null);
     const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(categories[0]?.group.id ?? null);
     const [selectedSkill, setSelectedSkill] = useState<{ name: string; category: VirtualCategory } | null>(null);
-    const [search, setSearch] = useState('');
-    const [showDetails, setShowDetails] = useState(true);
     const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
     const [propertiesCategory, setPropertiesCategory] = useState<VirtualCategory | null>(null);
 
@@ -369,17 +382,18 @@ export default function SkillsExplorer({ maximized = false }: { maximized?: bool
         return openCategory.group.values.filter((skill) => skill.toLowerCase().includes(query));
     }, [openCategory, query]);
 
+    useEffect(() => {
+        if (openCategoryId === null) {
+            setSelectedSkill(null);
+        }
+    }, [openCategoryId]);
+
     function handleOpenCategory(cat: VirtualCategory) {
-        setOpenCategoryId(cat.group.id);
+        onOpenCategoryChange({ id: cat.group.id, fileName: cat.fileName });
         setSelectedCategoryId(cat.group.id);
         const firstSkill = cat.group.values[0];
         setSelectedSkill(firstSkill ? { name: firstSkill, category: cat } : null);
         setContextMenu(null);
-    }
-
-    function handleBack() {
-        setOpenCategoryId(null);
-        setSelectedSkill(null);
     }
 
     function handleContextMenu(event: MouseEvent, category: VirtualCategory) {
@@ -394,67 +408,6 @@ export default function SkillsExplorer({ maximized = false }: { maximized?: bool
 
     return (
         <div className="flex h-full min-h-0 flex-col">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 px-3 py-2">
-                <div className="flex min-w-0 items-center gap-1.5 text-xs">
-                    <button
-                        type="button"
-                        onClick={handleBack}
-                        disabled={!openCategory}
-                        aria-label="Kembali"
-                        title="Kembali ke daftar kategori"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-white/80 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                        <Icon name="chevronLeft" className="h-4 w-4" />
-                    </button>
-
-                    <div className="flex min-w-0 items-center gap-1 text-slate-400">
-                        <button
-                            type="button"
-                            onClick={handleBack}
-                            className="rounded px-1.5 py-0.5 transition hover:bg-white/10 hover:text-white"
-                        >
-                            Skills
-                        </button>
-                        {openCategory && (
-                            <>
-                                <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
-                                <span className="truncate font-medium text-white">{openCategory.fileName}</span>
-                            </>
-                        )}
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                    <div className="relative">
-                        <Icon
-                            name="search"
-                            className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
-                        />
-                        <input
-                            type="text"
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari kategori atau skill..."
-                            className="w-44 rounded-lg border border-white/12 bg-black/30 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-56 focus:border-[#4f7cff]"
-                        />
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={() => setShowDetails((v) => !v)}
-                        aria-pressed={showDetails}
-                        className={[
-                            'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
-                            showDetails
-                                ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
-                                : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
-                        ].join(' ')}
-                    >
-                        Details
-                    </button>
-                </div>
-            </div>
-
             <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-row">
                 <div className="min-w-0 flex-1">
                     {!openCategory ? (
