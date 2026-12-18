@@ -1,6 +1,7 @@
 import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 import { type Experience, type Project, usePortfolio } from '../../types/portfolio';
+import { CompanyLogo, TechBrandIcon, Win11AssetIcon, type Win11AssetName } from '../AuthenticIcons';
 import { Icon } from '../Icon';
 
 type DetailTab = 'overview' | 'skills' | 'projects' | 'statistics';
@@ -164,168 +165,37 @@ function getSoftSkillsFromDescription(exp: Experience): string[] {
     return found;
 }
 
-function ExplorerFolderIcon({ badge, className = 'h-14 w-14' }: { badge: string; className?: string }) {
-    const gradId = `exp_folder_${badge.replace(/[^a-zA-Z0-9]/g, '')}`;
-    return (
-        <svg viewBox="0 0 64 56" className={className} aria-hidden="true">
-            <defs>
-                <linearGradient id={`${gradId}_back`} x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#60a5fa" />
-                    <stop offset="100%" stopColor="#1d4ed8" />
-                </linearGradient>
-                <linearGradient id={`${gradId}_front`} x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#93c5fd" />
-                    <stop offset="45%" stopColor="#3b82f6" />
-                    <stop offset="100%" stopColor="#1e40af" />
-                </linearGradient>
-            </defs>
-            <path
-                d="M6 12a6 6 0 0 1 6-6h13.5a5 5 0 0 1 3.54 1.46L33 11.5h19a6 6 0 0 1 6 6v4H6v-9.5Z"
-                fill={`url(#${gradId}_back)`}
-            />
-            <rect x="4" y="15" width="56" height="35" rx="6.5" fill={`url(#${gradId}_front)`} />
-            <path
-                d="M10.5 15h43A6.5 6.5 0 0 1 60 21.5v1a6.5 6.5 0 0 0-6.5-6.5h-43A6.5 6.5 0 0 0 4 22.5v-1A6.5 6.5 0 0 1 10.5 15Z"
-                fill="#e0f2fe"
-                fillOpacity="0.45"
-            />
-            <rect x="33" y="27" width="21" height="17" rx="4.5" fill="#0f172a" fillOpacity="0.42" />
-            <text
-                x="43.5"
-                y="39"
-                textAnchor="middle"
-                fill="#f8fafc"
-                fontSize={badge.length > 2 ? '9.5' : '11.5'}
-                fontWeight="700"
-                fontFamily="system-ui, sans-serif"
-            >
-                {badge}
-            </text>
-        </svg>
-    );
-}
-
-function MiniWinFolderIcon({ className = 'h-4 w-4' }: { className?: string }) {
-    return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-            <path
-                d="M5 13.5A4.5 4.5 0 0 1 9.5 9h9.2a3.5 3.5 0 0 1 2.47 1.02L24 12.8h14.5A4.5 4.5 0 0 1 43 17.3v2.2H5v-6Z"
-                fill="#d98a00"
-            />
-            <rect x="4" y="16" width="40" height="24" rx="4.5" fill="#fbc740" />
-        </svg>
-    );
-}
-
-function TechBadgeIcon({ name, className = 'h-9 w-9' }: { name: string; className?: string }) {
-    const key = name.trim().toLowerCase();
-
-    if (key === 'wordpress') {
+function ExplorerFileIcon({
+    organization,
+    uploadedPicture,
+    size = 'lg',
+}: {
+    organization: string;
+    uploadedPicture: string | null;
+    size?: 'sm' | 'lg';
+}) {
+    if (size === 'sm') {
         return (
-            <span
-                className={`flex items-center justify-center rounded-full bg-gradient-to-br from-[#3897d3] to-[#1d5f8a] text-sm font-bold text-white shadow-md ${className}`}
-            >
-                W
-            </span>
-        );
-    }
-    if (key === 'canva') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-full bg-gradient-to-br from-[#00c4cc] via-[#2b7de9] to-[#7d2ae8] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                C
-            </span>
-        );
-    }
-    if (key === 'laravel') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#ff3b2f] to-[#c81e1e] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                Lv
-            </span>
-        );
-    }
-    if (key === 'php') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#8993be] to-[#4f5b93] text-[11px] font-bold text-white shadow-md ${className}`}
-            >
-                PHP
-            </span>
-        );
-    }
-    if (key === 'react.js' || key === 'react') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#0284c7] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                Re
-            </span>
-        );
-    }
-    if (key === 'typescript') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#3178c6] to-[#1e4e8c] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                TS
-            </span>
-        );
-    }
-    if (key === 'javascript') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#facc15] to-[#eab308] text-xs font-bold text-slate-950 shadow-md ${className}`}
-            >
-                JS
-            </span>
-        );
-    }
-    if (key === 'html') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#f97316] to-[#ea580c] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                5
-            </span>
-        );
-    }
-    if (key === 'css') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#2563eb] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                3
-            </span>
-        );
-    }
-    if (key === 'tailwind css' || key === 'tailwind') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#22d3ee] to-[#0ea5e9] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                TW
-            </span>
-        );
-    }
-    if (key === 'git') {
-        return (
-            <span
-                className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-[#f05032] to-[#c23a22] text-xs font-bold text-white shadow-md ${className}`}
-            >
-                Git
-            </span>
+            <div className="relative h-9 w-9 shrink-0">
+                <Win11AssetIcon name="folder" className="h-9 w-9 drop-shadow-sm" />
+                <CompanyLogo
+                    organization={organization}
+                    uploadedPicture={uploadedPicture}
+                    className="absolute -right-1 -bottom-0.5 h-5 w-5 rounded-md p-0.5"
+                />
+            </div>
         );
     }
 
     return (
-        <span
-            className={`flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-xs font-semibold text-blue-100 ${className}`}
-        >
-            {name.slice(0, 2).toUpperCase()}
-        </span>
+        <div className="relative h-14 w-14 shrink-0 sm:h-16 sm:w-16">
+            <Win11AssetIcon name="folder" className="h-full w-full drop-shadow-md" />
+            <CompanyLogo
+                organization={organization}
+                uploadedPicture={uploadedPicture}
+                className="absolute -right-1 bottom-0 h-7 w-7 rounded-lg p-1 shadow-md sm:h-8 sm:w-8"
+            />
+        </div>
     );
 }
 
@@ -500,14 +370,13 @@ function FloatingDetailWindow({
         setDragging(true);
     };
 
-    const navTabs: { id: DetailTab; label: string; icon: 'user' | 'sparkles' | 'folder' | 'grid' }[] = [
-        { id: 'overview', label: 'Overview', icon: 'user' },
-        { id: 'skills', label: 'Skills', icon: 'sparkles' },
+    const navTabs: { id: DetailTab; label: string; icon: Win11AssetName }[] = [
+        { id: 'overview', label: 'Overview', icon: 'person' },
+        { id: 'skills', label: 'Skills', icon: 'sparkle' },
         { id: 'projects', label: 'Projects', icon: 'folder' },
-        { id: 'statistics', label: 'Statistics', icon: 'grid' },
+        { id: 'statistics', label: 'Statistics', icon: 'chart' },
     ];
 
-    const badgeText = isFreelance ? '</>' : experience.organization.slice(0, 2).toUpperCase();
     const isFullInset = windowState.maximized || isMobile;
 
     return (
@@ -543,7 +412,7 @@ function FloatingDetailWindow({
                 ].join(' ')}
             >
                 <div className="flex min-w-0 items-center gap-2">
-                    <MiniWinFolderIcon className="h-4 w-4 shrink-0" />
+                    <Win11AssetIcon name="folder" className="h-4 w-4 shrink-0" />
                     <span className="truncate text-xs font-medium text-white">{experience.organization}</span>
                 </div>
 
@@ -594,7 +463,7 @@ function FloatingDetailWindow({
                                 active ? 'text-white' : 'text-slate-400 hover:text-slate-200',
                             ].join(' ')}
                         >
-                            <Icon name={tab.icon} className={`h-3.5 w-3.5 ${active ? 'text-sky-400' : 'text-slate-400'}`} />
+                            <Win11AssetIcon name={tab.icon} className="h-4 w-4 shrink-0" />
                             <span>{tab.label}</span>
                             {active && (
                                 <span className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-sky-400" />
@@ -612,17 +481,11 @@ function FloatingDetailWindow({
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
                             <div className="os-glass-card flex flex-col gap-3.5 rounded-xl p-4 md:col-span-7">
                                 <div className="flex items-start gap-3.5">
-                                    {experience.organizationPicture ? (
-                                        <img
-                                            src={experience.organizationPicture}
-                                            alt={experience.organization}
-                                            className="h-14 w-14 shrink-0 rounded-2xl border border-white/15 bg-white/10 object-contain p-1.5"
-                                        />
-                                    ) : (
-                                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#38bdf8] via-[#2563eb] to-[#1d4ed8] text-lg font-bold text-white shadow-lg shadow-blue-600/30">
-                                            {badgeText}
-                                        </span>
-                                    )}
+                                    <CompanyLogo
+                                        organization={experience.organization}
+                                        uploadedPicture={experience.organizationPicture}
+                                        className="h-14 w-14 rounded-2xl p-2"
+                                    />
 
                                     <div className="min-w-0 flex-1">
                                         <h3 className="truncate text-lg font-semibold text-white">
@@ -684,7 +547,7 @@ function FloatingDetailWindow({
                                 <div className="mt-3 flex flex-wrap items-center gap-3">
                                     {techDistribution.slice(0, 5).map((tech) => (
                                         <div key={tech.name} className="flex flex-col items-center gap-1.5">
-                                            <TechBadgeIcon name={tech.name} className="h-9 w-9" />
+                                            <TechBrandIcon name={tech.name} className="h-9 w-9" />
                                             <span className="text-[11px] text-slate-300">{tech.name}</span>
                                         </div>
                                     ))}
@@ -705,7 +568,10 @@ function FloatingDetailWindow({
 
                             <div className="os-glass-card flex items-end justify-between gap-3 rounded-xl p-4 md:col-span-5">
                                 <div>
-                                    <p className="text-xs font-semibold text-amber-300">Achievements</p>
+                                    <div className="flex items-center gap-1.5">
+                                        <Win11AssetIcon name="trophy" className="h-4 w-4" />
+                                        <p className="text-xs font-semibold text-amber-300">Achievements</p>
+                                    </div>
                                     <p className="mt-2 text-3xl font-bold tracking-tight text-white">
                                         {achievement.value}
                                     </p>
@@ -727,7 +593,7 @@ function FloatingDetailWindow({
                         <div className="os-glass-card rounded-xl p-4">
                             <div className="mb-3 flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                    <MiniWinFolderIcon className="h-4 w-4" />
+                                    <Win11AssetIcon name="folder" className="h-4 w-4" />
                                     <p className="text-xs font-semibold text-white">
                                         Related Projects ({associatedProjects.length})
                                     </p>
@@ -760,7 +626,7 @@ function FloatingDetailWindow({
                                             </div>
                                         ) : (
                                             <div className="flex aspect-video w-full items-center justify-center border-b border-white/10 bg-white/[0.04]">
-                                                <MiniWinFolderIcon className="h-7 w-7" />
+                                                <Win11AssetIcon name="folder" className="h-7 w-7" />
                                             </div>
                                         )}
                                         <div className="flex items-center justify-between gap-2 px-2.5 py-2">
@@ -789,7 +655,7 @@ function FloatingDetailWindow({
                                         key={tech.name}
                                         className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3"
                                     >
-                                        <TechBadgeIcon name={tech.name} className="h-9 w-9 shrink-0" />
+                                        <TechBrandIcon name={tech.name} className="h-9 w-9 shrink-0" />
                                         <div className="min-w-0">
                                             <p className="truncate text-xs font-semibold text-white">{tech.name}</p>
                                             <p className="text-[11px] text-slate-400">{tech.count} proyek</p>
@@ -851,7 +717,7 @@ function FloatingDetailWindow({
                                         />
                                     ) : (
                                         <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05]">
-                                            <MiniWinFolderIcon className="h-6 w-6" />
+                                            <Win11AssetIcon name="folder" className="h-6 w-6" />
                                         </div>
                                     )}
                                     <div className="min-w-0 flex-1">
@@ -1040,23 +906,7 @@ export default function ExperienceExplorer({
         <div className="flex h-full min-h-0 flex-col gap-5 pb-6">
             {/* Explorer Section Heading */}
             <div className="flex items-center gap-3 px-0.5 sm:gap-3.5 sm:px-1">
-                <svg viewBox="0 0 48 48" className="h-9 w-9 shrink-0 drop-shadow-md sm:h-11 sm:w-11" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="exp_head_brief" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#60a5fa" />
-                            <stop offset="100%" stopColor="#1d4ed8" />
-                        </linearGradient>
-                    </defs>
-                    <path
-                        d="M17 14v-2.5A3.5 3.5 0 0 1 20.5 8h7A3.5 3.5 0 0 1 31 11.5V14"
-                        fill="none"
-                        stroke="#93c5fd"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                    />
-                    <rect x="5" y="14" width="38" height="26" rx="5.5" fill="url(#exp_head_brief)" />
-                    <rect x="20" y="23" width="8" height="5" rx="2" fill="#e0f2fe" />
-                </svg>
+                <Win11AssetIcon name="briefcase" className="h-9 w-9 shrink-0 drop-shadow-md sm:h-11 sm:w-11" />
                 <div className="min-w-0">
                     <h2 className="text-lg font-semibold tracking-tight text-white sm:text-xl">Experience</h2>
                     <p className="text-xs text-slate-400">
@@ -1077,9 +927,7 @@ export default function ExperienceExplorer({
                     {filteredExperiences.map((exp) => {
                         const isSelected = selectedId === exp.id;
                         const isCurrent = isCurrentExperience(exp);
-                        const isFreelance = isFreelanceExperience(exp);
                         const primaryPosition = exp.positions[0];
-                        const badge = isFreelance ? '</>' : exp.organization.slice(0, 1).toUpperCase();
 
                         return (
                             <button
@@ -1113,10 +961,13 @@ export default function ExperienceExplorer({
                                     </span>
                                 )}
 
-                                <ExplorerFolderIcon
-                                    badge={badge}
-                                    className="h-14 w-14 drop-shadow-md transition duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
-                                />
+                                <div className="transition duration-200 group-hover:scale-105">
+                                    <ExplorerFileIcon
+                                        organization={exp.organization}
+                                        uploadedPicture={exp.organizationPicture}
+                                        size="lg"
+                                    />
+                                </div>
 
                                 <div className="mt-3 w-full min-w-0">
                                     <div className="flex items-center gap-1.5">
@@ -1152,9 +1003,7 @@ export default function ExperienceExplorer({
                 <div className="flex flex-col gap-2">
                     {filteredExperiences.map((exp) => {
                         const isSelected = selectedId === exp.id;
-                        const isFreelance = isFreelanceExperience(exp);
                         const primaryPosition = exp.positions[0];
-                        const badge = isFreelance ? '</>' : exp.organization.slice(0, 1).toUpperCase();
 
                         return (
                             <button
@@ -1183,7 +1032,11 @@ export default function ExperienceExplorer({
                                 ].join(' ')}
                             >
                                 <div className="flex min-w-0 items-center gap-3">
-                                    <ExplorerFolderIcon badge={badge} className="h-9 w-9 shrink-0" />
+                                    <ExplorerFileIcon
+                                        organization={exp.organization}
+                                        uploadedPicture={exp.organizationPicture}
+                                        size="sm"
+                                    />
                                     <div className="min-w-0">
                                         <p className="truncate text-sm font-semibold text-white">{exp.organization}</p>
                                         <p className="truncate text-xs text-slate-300">
@@ -1217,7 +1070,7 @@ export default function ExperienceExplorer({
                                 onClick={() => openExperienceWindow(exp)}
                                 className="os-glass-card inline-flex items-center gap-2 rounded-xl border-blue-400/35 px-3 py-1.5 text-xs font-medium text-blue-100 transition hover:bg-white/15"
                             >
-                                <MiniWinFolderIcon className="h-4 w-4" />
+                                <Win11AssetIcon name="folder" className="h-4 w-4" />
                                 <span>{exp.organization}</span>
                             </button>
                         );

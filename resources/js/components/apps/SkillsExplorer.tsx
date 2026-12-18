@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 
 import { usePortfolio, type Project, type SkillGroup } from '../../types/portfolio';
+import { TechBrandIcon, Win11AssetIcon } from '../AuthenticIcons';
 import { Icon } from '../Icon';
 
 interface VirtualCategory {
@@ -87,215 +88,19 @@ function mapCategory(group: SkillGroup): VirtualCategory {
 
 function CategoryFileIcon({ kind, className = 'h-12 w-12' }: { kind: VirtualCategory['kind']; className?: string }) {
     if (kind === 'code') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <defs>
-                    <linearGradient id="codepack_g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#60a5fa" />
-                        <stop offset="100%" stopColor="#3b49df" />
-                    </linearGradient>
-                </defs>
-                <path d="M8 10a4 4 0 0 1 4-4h16l12 12v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10Z" fill="url(#codepack_g)" />
-                <path d="M28 6v8a4 4 0 0 0 4 4h8L28 6Z" fill="#93c5fd" opacity="0.65" />
-                <path d="m19 25-4 4 4 4m10-8 4 4-4 4m-3-9-4 10" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        );
+        return <Win11AssetIcon name="code" className={className} />;
     }
     if (kind === 'design') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <defs>
-                    <linearGradient id="designpack_g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#f472b6" />
-                        <stop offset="100%" stopColor="#9333ea" />
-                    </linearGradient>
-                </defs>
-                <path d="M8 10a4 4 0 0 1 4-4h16l12 12v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10Z" fill="url(#designpack_g)" />
-                <path d="M28 6v8a4 4 0 0 0 4 4h8L28 6Z" fill="#fbcfe8" opacity="0.65" />
-                <circle cx="20" cy="29" r="4.5" fill="none" stroke="#fff" strokeWidth="2.3" />
-                <path d="M26 24h7v7h-7z" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinejoin="round" />
-            </svg>
-        );
+        return <Win11AssetIcon name="design" className={className} />;
     }
-    return (
-        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-            <defs>
-                <linearGradient id="aitools_g" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#10b981" />
-                </linearGradient>
-            </defs>
-            <path d="M8 10a4 4 0 0 1 4-4h16l12 12v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10Z" fill="url(#aitools_g)" />
-            <path d="M28 6v8a4 4 0 0 0 4 4h8L28 6Z" fill="#a5f3fc" opacity="0.65" />
-            <path d="m24 21 1.8 5.2L31 28l-5.2 1.8L24 35l-1.8-5.2L17 28l5.2-1.8L24 21Z" fill="#fff" />
-        </svg>
-    );
+    if (kind === 'ai') {
+        return <Win11AssetIcon name="sparkle" className={className} />;
+    }
+    return <Win11AssetIcon name="folder" className={className} />;
 }
 
 function TechLogo({ name, className = 'h-10 w-10' }: { name: string; className?: string }) {
-    const key = name.trim().toLowerCase();
-
-    if (key === 'next.js') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <circle cx="24" cy="24" r="21" fill="#0f172a" stroke="#fff" strokeOpacity="0.25" strokeWidth="1.5" />
-                <path d="M16 33V15l18 22" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M32 15v12" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
-            </svg>
-        );
-    }
-    if (key === 'javascript') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="8" fill="#f7df1e" />
-                <text x="25" y="34" textAnchor="middle" fill="#111827" fontSize="18" fontWeight="800" fontFamily="system-ui, sans-serif">
-                    JS
-                </text>
-            </svg>
-        );
-    }
-    if (key === 'node' || key === 'node.js') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="#3c873a" />
-                <text x="24" y="29" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">
-                    JS
-                </text>
-            </svg>
-        );
-    }
-    if (key === 'laravel') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#ff2d20" />
-                <path d="M14 14v16l10 5 10-5v-7l-6 3v-8l-6 3v-7l-8 0Z" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" />
-            </svg>
-        );
-    }
-    if (key === 'java') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#1e3a8a" />
-                <path d="M15 27h16c0 5-3.5 8-8 8s-8-3-8-8Zm16 0h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#fb923c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M21 15c0 2 2 2 2 4m4-5c0 2 2 2 2 4" fill="none" stroke="#f87171" strokeWidth="2.2" strokeLinecap="round" />
-            </svg>
-        );
-    }
-    if (key === 'html') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <path d="M9 8h30l-3 28-12 4-12-4L9 8Z" fill="#e34f26" />
-                <text x="24" y="29" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800" fontFamily="system-ui, sans-serif">
-                    5
-                </text>
-            </svg>
-        );
-    }
-    if (key === 'css') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <path d="M9 8h30l-3 28-12 4-12-4L9 8Z" fill="#1572b6" />
-                <text x="24" y="29" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800" fontFamily="system-ui, sans-serif">
-                    3
-                </text>
-            </svg>
-        );
-    }
-    if (key === 'git') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="9" y="9" width="30" height="30" rx="6" transform="rotate(45 24 24)" fill="#f05032" />
-                <circle cx="24" cy="18" r="2.6" fill="#fff" />
-                <circle cx="24" cy="31" r="2.6" fill="#fff" />
-                <circle cx="31" cy="24" r="2.6" fill="#fff" />
-                <path d="M24 20.5v8M25.8 19.8l3.4 3.4" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-            </svg>
-        );
-    }
-    if (key === 'canva' || key === 'canva ai') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <defs>
-                    <linearGradient id="canva_g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#00c4cc" />
-                        <stop offset="100%" stopColor="#7d2ae8" />
-                    </linearGradient>
-                </defs>
-                <circle cx="24" cy="24" r="20" fill="url(#canva_g)" />
-                <text x="24" y="30" textAnchor="middle" fill="#fff" fontSize="18" fontWeight="700" fontFamily="Georgia, serif">
-                    C
-                </text>
-            </svg>
-        );
-    }
-    if (key === 'capcut' || key === 'capcut ai') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#09090b" stroke="#fff" strokeOpacity="0.2" />
-                <path d="M13 17h14l8 7-8 7H13m0-14 14 14m0-14L13 31" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        );
-    }
-    if (key === 'figma') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#18181b" />
-                <path d="M19 12h5v8h-5a4 4 0 1 1 0-8Z" fill="#f24e1e" />
-                <path d="M24 12h5a4 4 0 1 1 0 8h-5v-8Z" fill="#ff7262" />
-                <path d="M19 20h5v8h-5a4 4 0 1 1 0-8Z" fill="#a259ff" />
-                <circle cx="28" cy="24" r="4" fill="#1abcfe" />
-                <path d="M19 28h5v4a4 4 0 1 1-4-4Z" fill="#0acf83" />
-            </svg>
-        );
-    }
-    if (key === 'chatgpt') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#10a37f" />
-                <circle cx="24" cy="24" r="10" fill="none" stroke="#fff" strokeWidth="2.4" strokeDasharray="8 4" />
-                <circle cx="24" cy="24" r="4" fill="#fff" />
-            </svg>
-        );
-    }
-    if (key === 'claude ai') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#d97757" />
-                <path d="M24 12v24M12 24h24M15.5 15.5l17 17M32.5 15.5l-17 17" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
-        );
-    }
-    if (key === 'opencode') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#111827" stroke="#38bdf8" strokeWidth="1.5" />
-                <path d="m17 19-5 5 5 5m14-10 5 5-5 5m-5-11-4 12" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        );
-    }
-    if (key === 'antigravity') {
-        return (
-            <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                <defs>
-                    <linearGradient id="ag_g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#38bdf8" />
-                        <stop offset="50%" stopColor="#6366f1" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                    </linearGradient>
-                </defs>
-                <rect x="4" y="4" width="40" height="40" rx="10" fill="#0f172a" />
-                <path d="M14 34 24 13l10 21-10-6-10 6Z" fill="url(#ag_g)" />
-            </svg>
-        );
-    }
-
-    return (
-        <div
-            className={`${className} flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-xs font-bold text-blue-200`}
-        >
-            {name.slice(0, 2).toUpperCase()}
-        </div>
-    );
+    return <TechBrandIcon name={name} className={className} />;
 }
 
 function findMatchingProjects(projects: Project[], skillName: string): Project[] {

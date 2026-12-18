@@ -1,5 +1,6 @@
 import type { Dispatch } from 'react';
 
+import { Win11AssetIcon } from '../../components/AuthenticIcons';
 import { Icon } from '../../components/Icon';
 import type { AppDefinition, AppId, OsAction, OsState } from '../../types/os';
 
@@ -26,7 +27,7 @@ export default function Taskbar({ apps, state, topAppId, now, onStart, onAppClic
                     onClick={onStart}
                     className="flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-white/12 active:scale-95"
                 >
-                    <Icon name="windows11" className="h-5 w-5" />
+                    <Win11AssetIcon name="windows11" className="h-5 w-5" />
                 </button>
                 <button
                     type="button"

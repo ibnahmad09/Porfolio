@@ -6,7 +6,8 @@ import instagramIcon from '../../assets/social/instagram.svg';
 import linkedinIcon from '../../assets/social/linkedin.svg';
 import type { AppProps } from '../../types/os';
 import { usePortfolio } from '../../types/portfolio';
-import { Icon, type IconName } from '../Icon';
+import { Win11AssetIcon, type Win11AssetName } from '../AuthenticIcons';
+import { Icon } from '../Icon';
 import ContactMe from './ContactMe';
 import ExperienceExplorer from './ExperienceExplorer';
 import SkillsExplorer from './SkillsExplorer';
@@ -15,202 +16,18 @@ const tabs = ['About Me', 'Experience', 'Education', 'Projects', 'Skills', 'Resu
 
 type Tab = (typeof tabs)[number];
 
-const tabMeta: Record<Tab, { icon: IconName; color: string; group: 'Overview' | 'Connect' }> = {
-    'About Me': { icon: 'user', color: 'text-sky-400', group: 'Overview' },
-    Experience: { icon: 'briefcase', color: 'text-emerald-400', group: 'Overview' },
-    Education: { icon: 'graduation', color: 'text-violet-400', group: 'Overview' },
-    Projects: { icon: 'folder', color: 'text-amber-400', group: 'Overview' },
-    Skills: { icon: 'sparkles', color: 'text-pink-400', group: 'Overview' },
-    Resume: { icon: 'fileText', color: 'text-cyan-400', group: 'Overview' },
-    'Contact Me': { icon: 'mail', color: 'text-blue-400', group: 'Connect' },
+const tabMeta: Record<Tab, { icon: Win11AssetName; group: 'Overview' | 'Connect' }> = {
+    'About Me': { icon: 'person', group: 'Overview' },
+    Experience: { icon: 'briefcase', group: 'Overview' },
+    Education: { icon: 'education', group: 'Overview' },
+    Projects: { icon: 'folder', group: 'Overview' },
+    Skills: { icon: 'sparkle', group: 'Overview' },
+    Resume: { icon: 'document', group: 'Overview' },
+    'Contact Me': { icon: 'mail', group: 'Connect' },
 };
 
 const chipClass =
     'inline-flex rounded-full border border-blue-400/25 bg-[#3b6bff]/20 px-2.5 py-0.5 text-[11px] font-medium text-blue-100';
-
-type Win11IconName =
-    | 'folder'
-    | 'briefcase'
-    | 'skills'
-    | 'education'
-    | 'university'
-    | 'calendar'
-    | 'account'
-    | 'location';
-
-function Win11Icon({ name, className = 'h-9 w-9' }: { name: Win11IconName; className?: string }) {
-    switch (name) {
-        case 'folder':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_folder_back" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#f5b82e" />
-                            <stop offset="100%" stopColor="#d98a00" />
-                        </linearGradient>
-                        <linearGradient id="w11_folder_front" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#ffe17d" />
-                            <stop offset="55%" stopColor="#fbc740" />
-                            <stop offset="100%" stopColor="#e5a210" />
-                        </linearGradient>
-                    </defs>
-                    <path
-                        d="M5 13.5A4.5 4.5 0 0 1 9.5 9h9.2a3.5 3.5 0 0 1 2.47 1.02L24 12.8h14.5A4.5 4.5 0 0 1 43 17.3v2.2H5v-6Z"
-                        fill="url(#w11_folder_back)"
-                    />
-                    <rect x="4" y="16" width="40" height="24" rx="4.5" fill="url(#w11_folder_front)" />
-                    <path
-                        d="M8.5 16h31A4.5 4.5 0 0 1 44 20.5v1a4.5 4.5 0 0 0-4.5-4.5h-31A4.5 4.5 0 0 0 4 21.5v-1A4.5 4.5 0 0 1 8.5 16Z"
-                        fill="#fff7d6"
-                        fillOpacity="0.65"
-                    />
-                </svg>
-            );
-        case 'briefcase':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_brief_body" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#34d399" />
-                            <stop offset="100%" stopColor="#059669" />
-                        </linearGradient>
-                        <linearGradient id="w11_brief_top" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#6ee7b7" />
-                            <stop offset="100%" stopColor="#10b981" />
-                        </linearGradient>
-                    </defs>
-                    <path
-                        d="M17 14v-2.5A3.5 3.5 0 0 1 20.5 8h7A3.5 3.5 0 0 1 31 11.5V14"
-                        fill="none"
-                        stroke="#6ee7b7"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                    />
-                    <rect x="5" y="14" width="38" height="26" rx="5" fill="url(#w11_brief_body)" />
-                    <path d="M5 19a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v4.5a3.5 3.5 0 0 1-3.5 3.5h-31A3.5 3.5 0 0 1 5 23.5V19Z" fill="url(#w11_brief_top)" />
-                    <rect x="20" y="23.5" width="8" height="5" rx="2" fill="#ecfdf5" />
-                </svg>
-            );
-        case 'skills':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_sk_1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#60a5fa" />
-                            <stop offset="100%" stopColor="#2563eb" />
-                        </linearGradient>
-                        <linearGradient id="w11_sk_2" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#38bdf8" />
-                            <stop offset="100%" stopColor="#0284c7" />
-                        </linearGradient>
-                        <linearGradient id="w11_sk_3" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#a78bfa" />
-                            <stop offset="100%" stopColor="#6d28d9" />
-                        </linearGradient>
-                    </defs>
-                    <rect x="7" y="7" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_2)" />
-                    <rect x="25.5" y="7" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_1)" />
-                    <rect x="7" y="25.5" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_1)" />
-                    <rect x="25.5" y="25.5" width="15.5" height="15.5" rx="4" fill="url(#w11_sk_3)" />
-                    <path d="M12.5 14.75h4.5m-2.25-2.25v4.5" stroke="#e0f2fe" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M30.5 33.25h5.5" stroke="#ede9fe" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
-            );
-        case 'education':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_edu_top" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#a78bfa" />
-                            <stop offset="100%" stopColor="#6d28d9" />
-                        </linearGradient>
-                        <linearGradient id="w11_edu_base" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#7c3aed" />
-                            <stop offset="100%" stopColor="#4c1d95" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M12 22v9.5c0 3 5.4 6.5 12 6.5s12-3.5 12-6.5V22l-12 5.5L12 22Z" fill="url(#w11_edu_base)" />
-                    <path d="M24 10 4 19l20 9 20-9-20-9Z" fill="url(#w11_edu_top)" />
-                    <path d="M40 20.5v10" stroke="#fbbf24" strokeWidth="2.6" strokeLinecap="round" />
-                    <circle cx="40" cy="32" r="2.5" fill="#fbbf24" />
-                </svg>
-            );
-        case 'university':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_uni_roof" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#60a5fa" />
-                            <stop offset="100%" stopColor="#2563eb" />
-                        </linearGradient>
-                        <linearGradient id="w11_uni_body" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#dbeafe" />
-                            <stop offset="100%" stopColor="#93c5fd" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M24 7 6 16.5a1.5 1.5 0 0 0 .7 2.8h34.6a1.5 1.5 0 0 0 .7-2.8L24 7Z" fill="url(#w11_uni_roof)" />
-                    <rect x="10" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
-                    <rect x="21.5" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
-                    <rect x="33" y="21" width="5" height="14" rx="1.5" fill="url(#w11_uni_body)" />
-                    <rect x="6" y="35" width="36" height="5" rx="2" fill="url(#w11_uni_roof)" />
-                </svg>
-            );
-        case 'calendar':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_cal_head" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#38bdf8" />
-                            <stop offset="100%" stopColor="#0284c7" />
-                        </linearGradient>
-                        <linearGradient id="w11_cal_body" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#f0f9ff" />
-                            <stop offset="100%" stopColor="#bae6fd" />
-                        </linearGradient>
-                    </defs>
-                    <rect x="6" y="10" width="36" height="32" rx="5" fill="url(#w11_cal_body)" />
-                    <path d="M6 15a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v5H6v-5Z" fill="url(#w11_cal_head)" />
-                    <rect x="14" y="6" width="3.5" height="8" rx="1.75" fill="#e0f2fe" />
-                    <rect x="30.5" y="6" width="3.5" height="8" rx="1.75" fill="#e0f2fe" />
-                    <rect x="13" y="25" width="6" height="5" rx="1.5" fill="#0284c7" />
-                    <rect x="21" y="25" width="6" height="5" rx="1.5" fill="#7dd3fc" />
-                    <rect x="29" y="25" width="6" height="5" rx="1.5" fill="#7dd3fc" />
-                    <rect x="13" y="32.5" width="6" height="5" rx="1.5" fill="#7dd3fc" />
-                    <rect x="21" y="32.5" width="6" height="5" rx="1.5" fill="#7dd3fc" />
-                </svg>
-            );
-        case 'account':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_acc_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#4cc2ff" />
-                            <stop offset="100%" stopColor="#1d4ed8" />
-                        </linearGradient>
-                    </defs>
-                    <circle cx="24" cy="24" r="20" fill="url(#w11_acc_bg)" />
-                    <circle cx="24" cy="18.5" r="6.5" fill="#eff6ff" />
-                    <path d="M12.5 36.2c2.2-5.2 6.4-8.2 11.5-8.2s9.3 3 11.5 8.2a17.8 17.8 0 0 1-23 0Z" fill="#eff6ff" />
-                </svg>
-            );
-        case 'location':
-            return (
-                <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-                    <defs>
-                        <linearGradient id="w11_loc" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#fb7185" />
-                            <stop offset="100%" stopColor="#e11d48" />
-                        </linearGradient>
-                    </defs>
-                    <path
-                        d="M24 6c-8.28 0-15 6.55-15 14.63C9 31.1 24 43 24 43s15-11.9 15-22.37C39 12.55 32.28 6 24 6Z"
-                        fill="url(#w11_loc)"
-                    />
-                    <circle cx="24" cy="20.5" r="5.5" fill="#fff1f2" />
-                </svg>
-            );
-    }
-}
 
 function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
     const user = usePortfolio();
@@ -235,7 +52,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
         label: string;
         count: string;
         tab: Tab;
-        icon: Win11IconName;
+        icon: Win11AssetName;
     }[] = [
         {
             label: 'Proyek',
@@ -253,14 +70,14 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
             label: 'Keterampilan',
             count: `${user.skills.length} kelompok`,
             tab: 'Skills',
-            icon: 'skills',
+            icon: 'apps',
         },
     ];
 
     const personalInfo: {
         label: string;
         value: string;
-        icon: Win11IconName;
+        icon: Win11AssetName;
     }[] = [
         {
             label: 'Pendidikan',
@@ -270,7 +87,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
         {
             label: 'Universitas',
             value: 'USTI Pekanbaru',
-            icon: 'university',
+            icon: 'building',
         },
         {
             label: 'Kelulusan',
@@ -338,7 +155,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
 
                     <div className="min-w-0 flex-1">
                         <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-[#3b6bff]/15 px-2.5 py-0.5 text-[11px] font-medium text-blue-200">
-                            <Icon name="windows11" className="h-3 w-3" />
+                            <Win11AssetIcon name="windows11" className="h-3 w-3" />
                             Profil Pengguna
                         </div>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">
@@ -348,11 +165,11 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
 
                         <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                             <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">
-                                <Win11Icon name="location" className="h-4 w-4" />
+                                <Win11AssetIcon name="location" className="h-4 w-4" />
                                 Indonesia
                             </span>
                             <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">
-                                <Win11Icon name="calendar" className="h-4 w-4" />
+                                <Win11AssetIcon name="calendar" className="h-4 w-4" />
                                 Lulusan 2025
                             </span>
                         </div>
@@ -364,7 +181,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
             <section className="os-glass-card rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <div className="flex items-center gap-3">
-                        <Win11Icon name="account" className="h-8 w-8 shrink-0 drop-shadow-sm" />
+                        <Win11AssetIcon name="person" className="h-8 w-8 shrink-0 drop-shadow-sm" />
                         <div>
                             <h3 className="text-sm font-semibold text-white">Pendahuluan</h3>
                             <p className="text-[11px] text-slate-400">Ringkasan singkat mengenai latar belakang dan minat</p>
@@ -396,7 +213,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
                             key={item.label}
                             className="os-glass-card flex items-center gap-3.5 rounded-xl px-4 py-3.5 transition duration-200 hover:border-blue-400/35 hover:bg-white/[0.08]"
                         >
-                            <Win11Icon name={item.icon} className="h-9 w-9 shrink-0 drop-shadow-sm" />
+                            <Win11AssetIcon name={item.icon} className="h-9 w-9 shrink-0 drop-shadow-sm" />
                             <div className="min-w-0">
                                 <p className="text-[11px] text-slate-400">{item.label}</p>
                                 <p className="truncate text-sm font-medium text-white">{item.value}</p>
@@ -418,7 +235,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
                             className="os-glass-card group flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition duration-200 hover:border-blue-400/45 hover:bg-white/[0.09] hover:shadow-lg hover:shadow-blue-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                         >
                             <div className="flex min-w-0 items-center gap-3">
-                                <Win11Icon
+                                <Win11AssetIcon
                                     name={item.icon}
                                     className="h-10 w-10 shrink-0 drop-shadow-sm transition duration-200 group-hover:scale-105"
                                 />
@@ -695,7 +512,7 @@ function ProjectsSection({
                                     </div>
                                 ) : (
                                     <div className="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-[#1d3575]/60 to-[#0d1530]/80">
-                                        <Win11Icon name="folder" className="h-12 w-12" />
+                                        <Win11AssetIcon name="folder" className="h-12 w-12" />
                                     </div>
                                 )}
                                 <div className="p-3.5 text-center">
@@ -858,7 +675,7 @@ export default function AboutMe({ state }: AppProps) {
                                     ].join(' ')}
                                 >
                                     <span className="flex items-center gap-2.5 truncate">
-                                        <Icon name={meta.icon} className={`h-4 w-4 shrink-0 ${meta.color}`} />
+                                        <Win11AssetIcon name={meta.icon} className="h-4.5 w-4.5 shrink-0" />
                                         <span className="truncate">{tab}</span>
                                     </span>
                                     <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
@@ -887,7 +704,7 @@ export default function AboutMe({ state }: AppProps) {
                                     ].join(' ')}
                                 >
                                     <span className="flex items-center gap-2.5 truncate">
-                                        <Icon name={meta.icon} className={`h-4 w-4 shrink-0 ${meta.color}`} />
+                                        <Win11AssetIcon name={meta.icon} className="h-4.5 w-4.5 shrink-0" />
                                         <span className="truncate">{tab}</span>
                                     </span>
                                     <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
