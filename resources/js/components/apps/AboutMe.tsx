@@ -8,6 +8,7 @@ import type { AppProps } from '../../types/os';
 import { usePortfolio } from '../../types/portfolio';
 import { Icon, type IconName } from '../Icon';
 import ContactMe from './ContactMe';
+import ExperienceExplorer from './ExperienceExplorer';
 import SkillsExplorer from './SkillsExplorer';
 
 const tabs = ['About Me', 'Experience', 'Education', 'Projects', 'Skills', 'Resume', 'Contact Me'] as const;
@@ -508,53 +509,6 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
     );
 }
 
-function ExperienceSection() {
-    const user = usePortfolio();
-
-    return (
-        <div className="flex flex-col gap-4">
-            {user.experiences.map((experience) => (
-                <div key={experience.id} className="os-glass-card rounded-2xl p-4 sm:p-5">
-                    <div className="flex items-center gap-3">
-                        {experience.organizationPicture ? (
-                            <img
-                                src={experience.organizationPicture}
-                                alt=""
-                                className="h-11 w-11 shrink-0 rounded-xl border border-white/15 bg-white/10 object-contain p-1"
-                            />
-                        ) : (
-                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3b6bff]/25 text-xs font-semibold text-blue-200">
-                                {experience.organization.slice(0, 2).toUpperCase()}
-                            </span>
-                        )}
-                        <div>
-                            <p className="font-semibold text-white">{experience.organization}</p>
-                            <p className="text-xs text-slate-400">
-                                {experience.startDate} – {experience.endDate ?? 'Present'}
-                            </p>
-                        </div>
-                    </div>
-                    <div className="mt-4 flex flex-col gap-3">
-                        {experience.positions.map((position) => (
-                            <div key={position.id} className="border-l-2 border-blue-400/50 pl-3.5">
-                                {position.positionName && (
-                                    <p className="text-sm font-medium text-blue-100">{position.positionName}</p>
-                                )}
-                                <p className="text-xs text-slate-400">
-                                    {position.startDate} – {position.endDate || 'Present'}
-                                </p>
-                                <p className="mt-1.5 text-sm leading-relaxed text-slate-200/90">
-                                    {position.description}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
-}
-
 function EducationSection() {
     const user = usePortfolio();
 
@@ -580,14 +534,23 @@ function ProjectsSection({
     view,
     showDetails,
     maximized = false,
+    selectedProjectId: controlledSelectedId,
+    onSelectProject,
 }: {
     search: string;
     view: 'grid' | 'list';
     showDetails: boolean;
     maximized?: boolean;
+    selectedProjectId?: number | null;
+    onSelectProject?: (id: number) => void;
 }) {
     const user = usePortfolio();
-    const [selectedProjectId, setSelectedProjectId] = useState<number | null>(user.projects[0]?.id ?? null);
+    const [internalSelectedId, setInternalSelectedId] = useState<number | null>(user.projects[0]?.id ?? null);
+    const selectedProjectId = controlledSelectedId ?? internalSelectedId;
+    const setSelectedProjectId = (id: number) => {
+        setInternalSelectedId(id);
+        onSelectProject?.(id);
+    };
 
     const query = search.trim().toLowerCase();
     const filtered = query
@@ -839,6 +802,10 @@ export default function AboutMe({ state }: AppProps) {
     const [search, setSearch] = useState('');
     const [projectView, setProjectView] = useState<'grid' | 'list'>('grid');
     const [projectsShowDetails, setProjectsShowDetails] = useState(true);
+    const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null);
+    const [experienceSearch, setExperienceSearch] = useState('');
+    const [experienceView, setExperienceView] = useState<'grid' | 'list'>('grid');
+    const [experienceSelectedCount, setExperienceSelectedCount] = useState(1);
     const [skillsSearch, setSkillsSearch] = useState('');
     const [skillsShowDetails, setSkillsShowDetails] = useState(true);
     const [skillsOpenCategory, setSkillsOpenCategory] = useState<{ id: number; fileName: string } | null>(null);
@@ -846,11 +813,18 @@ export default function AboutMe({ state }: AppProps) {
     const overviewTabs = tabs.filter((tab) => tabMeta[tab].group === 'Overview');
     const connectTabs = tabs.filter((tab) => tabMeta[tab].group === 'Connect');
 
+    const handleOpenProjectFromExperience = (projectId: number) => {
+        setSearch('');
+        setSelectedProjectId(projectId);
+        setProjectsShowDetails(true);
+        setActiveTab('Projects');
+    };
+
     const itemCountLabel =
         activeTab === 'Projects'
             ? `${user.projects.length} projects`
             : activeTab === 'Experience'
-              ? `${user.experiences.length} experiences`
+              ? `${user.experiences.length} items${experienceSelectedCount > 0 ? `  |  ${experienceSelectedCount} item selected` : ''}`
               : activeTab === 'Education'
                 ? `${user.education.length} items`
                 : activeTab === 'Skills'
@@ -943,7 +917,7 @@ export default function AboutMe({ state }: AppProps) {
                     ))}
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
+                <div className="flex shrink-0 flex-col gap-2.5 border-b border-white/10 px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-3">
                     <div className="flex min-w-0 items-center gap-1.5 text-xs text-slate-400">
                         {activeTab === 'Skills' && skillsOpenCategory && (
                             <button
@@ -956,14 +930,14 @@ export default function AboutMe({ state }: AppProps) {
                                 <Icon name="chevronLeft" className="h-3.5 w-3.5" />
                             </button>
                         )}
-                        <span>Portfolio</span>
+                        <span className="shrink-0">Portfolio</span>
                         <Icon name="chevronRight" className="h-3.5 w-3.5 shrink-0 text-white/35" />
                         {activeTab === 'Skills' && skillsOpenCategory ? (
                             <>
                                 <button
                                     type="button"
                                     onClick={() => setSkillsOpenCategory(null)}
-                                    className="rounded px-1 py-0.5 transition hover:bg-white/10 hover:text-white"
+                                    className="shrink-0 rounded px-1 py-0.5 transition hover:bg-white/10 hover:text-white"
                                 >
                                     Skills
                                 </button>
@@ -971,14 +945,65 @@ export default function AboutMe({ state }: AppProps) {
                                 <span className="truncate font-medium text-white">{skillsOpenCategory.fileName}</span>
                             </>
                         ) : (
-                            <span className="font-medium text-white">{activeTab}</span>
+                            <span className="truncate font-medium text-white">{activeTab}</span>
                         )}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    {(activeTab === 'Experience' ||
+                        activeTab === 'Projects' ||
+                        activeTab === 'Skills' ||
+                        activeTab === 'Resume') && (
+                        <div className="flex w-full items-center gap-2 sm:w-auto">
+                        {activeTab === 'Experience' && (
+                            <>
+                                <div className="relative min-w-0 flex-1 sm:flex-none">
+                                    <Icon
+                                        name="search"
+                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                    />
+                                    <input
+                                        type="text"
+                                        value={experienceSearch}
+                                        onChange={(e) => setExperienceSearch(e.target.value)}
+                                        placeholder="Search Experience..."
+                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-40 sm:focus:w-52"
+                                    />
+                                </div>
+
+                                <div className="flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-black/25 p-0.5">
+                                    <button
+                                        type="button"
+                                        aria-label="Grid view"
+                                        onClick={() => setExperienceView('grid')}
+                                        className={[
+                                            'flex h-6 w-6 items-center justify-center rounded-md transition',
+                                            experienceView === 'grid'
+                                                ? 'bg-[#3b6bff] text-white'
+                                                : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                        ].join(' ')}
+                                    >
+                                        <Icon name="grid" className="h-3.5 w-3.5" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="List view"
+                                        onClick={() => setExperienceView('list')}
+                                        className={[
+                                            'flex h-6 w-6 items-center justify-center rounded-md transition',
+                                            experienceView === 'list'
+                                                ? 'bg-[#3b6bff] text-white'
+                                                : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                        ].join(' ')}
+                                    >
+                                        <Icon name="list" className="h-3.5 w-3.5" />
+                                    </button>
+                                </div>
+                            </>
+                        )}
+
                         {activeTab === 'Projects' && (
                             <>
-                                <div className="relative">
+                                <div className="relative min-w-0 flex-1 sm:flex-none">
                                     <Icon
                                         name="search"
                                         className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
@@ -988,7 +1013,7 @@ export default function AboutMe({ state }: AppProps) {
                                         value={search}
                                         onChange={(e) => setSearch(e.target.value)}
                                         placeholder="Search"
-                                        className="w-36 rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-48 focus:border-[#4f7cff]"
+                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-36 sm:focus:w-48"
                                     />
                                 </div>
 
@@ -997,7 +1022,7 @@ export default function AboutMe({ state }: AppProps) {
                                     onClick={() => setProjectsShowDetails((v) => !v)}
                                     aria-pressed={projectsShowDetails}
                                     className={[
-                                        'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                        'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
                                         projectsShowDetails
                                             ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
                                             : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
@@ -1010,7 +1035,7 @@ export default function AboutMe({ state }: AppProps) {
 
                         {activeTab === 'Skills' && (
                             <>
-                                <div className="relative">
+                                <div className="relative min-w-0 flex-1 sm:flex-none">
                                     <Icon
                                         name="search"
                                         className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
@@ -1020,7 +1045,7 @@ export default function AboutMe({ state }: AppProps) {
                                         value={skillsSearch}
                                         onChange={(e) => setSkillsSearch(e.target.value)}
                                         placeholder="Cari kategori atau skill..."
-                                        className="w-44 rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:w-56 focus:border-[#4f7cff]"
+                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-44 sm:focus:w-56"
                                     />
                                 </div>
 
@@ -1029,7 +1054,7 @@ export default function AboutMe({ state }: AppProps) {
                                     onClick={() => setSkillsShowDetails((v) => !v)}
                                     aria-pressed={skillsShowDetails}
                                     className={[
-                                        'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                        'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
                                         skillsShowDetails
                                             ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
                                             : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
@@ -1049,12 +1074,24 @@ export default function AboutMe({ state }: AppProps) {
                                 Download PDF
                             </a>
                         )}
-                    </div>
+                        </div>
+                    )}
                 </div>
 
                 <div className="os-scroll min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
                     {activeTab === 'About Me' && <AboutSection onNavigate={setActiveTab} />}
-                    {activeTab === 'Experience' && <ExperienceSection />}
+                    {activeTab === 'Experience' && (
+                        <ExperienceExplorer
+                            search={experienceSearch}
+                            view={experienceView}
+                            onSelectionChange={setExperienceSelectedCount}
+                            onOpenProject={handleOpenProjectFromExperience}
+                            onViewAllProjects={() => {
+                                setSearch('');
+                                setActiveTab('Projects');
+                            }}
+                        />
+                    )}
                     {activeTab === 'Education' && <EducationSection />}
                     {activeTab === 'Projects' && (
                         <ProjectsSection
@@ -1062,6 +1099,8 @@ export default function AboutMe({ state }: AppProps) {
                             view={projectView}
                             showDetails={projectsShowDetails}
                             maximized={maximized}
+                            selectedProjectId={selectedProjectId}
+                            onSelectProject={setSelectedProjectId}
                         />
                     )}
                     {activeTab === 'Skills' && (
