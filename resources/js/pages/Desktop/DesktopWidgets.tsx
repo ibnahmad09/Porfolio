@@ -355,9 +355,21 @@ export default function DesktopWidgets() {
                     };
                 }
                 return {
-                    clock: { ...prev.clock, x: clamp(prev.clock.x, 8, rect.width - width - 8), y: clamp(prev.clock.y, 8, rect.height - 120) },
-                    weather: { ...prev.weather, x: clamp(prev.weather.x, 8, rect.width - width - 8), y: clamp(prev.weather.y, 8, rect.height - 120) },
-                    calendar: { ...prev.calendar, x: clamp(prev.calendar.x, 8, rect.width - width - 8), y: clamp(prev.calendar.y, 8, rect.height - 120) },
+                    clock: {
+                        ...prev.clock,
+                        x: clamp(prev.clock.x, 8, rect.width - width - 8),
+                        y: clamp(prev.clock.y, 8, rect.height - 120),
+                    },
+                    weather: {
+                        ...prev.weather,
+                        x: clamp(prev.weather.x, 8, rect.width - width - 8),
+                        y: clamp(prev.weather.y, 8, rect.height - 120),
+                    },
+                    calendar: {
+                        ...prev.calendar,
+                        x: clamp(prev.calendar.x, 8, rect.width - width - 8),
+                        y: clamp(prev.calendar.y, 8, rect.height - 120),
+                    },
                 };
             });
         }
@@ -414,9 +426,7 @@ export default function DesktopWidgets() {
             8,
             current.areaHeight - current.widgetHeight - 8,
         );
-        setPositions((prev) =>
-            prev ? { ...prev, [current.id]: { ...prev[current.id], x: nextX, y: nextY } } : prev,
-        );
+        setPositions((prev) => (prev ? { ...prev, [current.id]: { ...prev[current.id], x: nextX, y: nextY } } : prev));
     }
 
     function handlePointerUp() {

@@ -1,5 +1,4 @@
 import default_avatar from '../assets/base/default_avatar.svg';
-import KloudGin from '../assets/data/KloudGin.png';
 import Freelance from '../assets/data/Freelance.png';
 import PayPal from '../assets/data/PayPal.jpeg';
 import ResumePDF from '../assets/Srinibas_Biswal_Resume.pdf';
@@ -63,7 +62,7 @@ export const user: User = {
     linkedIn: 'in/aditya-ahmad-mulyana-35bb5b252',
     gitHub: 'ibnahmad09',
     aboutMe: {
-        intro: "Saya seorang Full Stack Developer dari Indonesia.",
+        intro: 'Saya seorang Full Stack Developer dari Indonesia.',
         description:
             'I enjoy taking up complex problems and converting to an usable format. My major domains are Web Development (React / Angular / Node) and Software Development (Java / Python).',
         outro: "When I'm not developing any stuff, you will find me re-watching an episode of The Office or exploring a new place.",
@@ -74,7 +73,7 @@ export const user: User = {
             organizationPicture: PayPal,
             isCurrent: true,
             startDate: 'Maret 2026',
-            endDate: "Sekarang",
+            endDate: 'Sekarang',
             positions: [
                 {
                     positionName: '',
@@ -99,15 +98,15 @@ export const user: User = {
                     endDate: 'Sekarang',
                     isPresent: false,
                     description:
-                        "Saya adalah seorang freelance developer yang selama masa kuliah saya, yaitu membuat aplikasi berbasis website dan telah menyelesaikan sebanyak 5 proyek website. Dari pengalaman tersebut, saya mampu dalam memanajemen waktu, pemahaman kebutuhan customer serta problem solving.",
+                        'Saya adalah seorang freelance developer yang selama masa kuliah saya, yaitu membuat aplikasi berbasis website dan telah menyelesaikan sebanyak 5 proyek website. Dari pengalaman tersebut, saya mampu dalam memanajemen waktu, pemahaman kebutuhan customer serta problem solving.',
                 },
             ],
         },
     ],
     education: [
         {
-            instituteName: "Universitas Sains dan Teknologi Indonesia (USTI), Pekanbaru",
-            degree: "Sarjana Sistem Informasi",
+            instituteName: 'Universitas Sains dan Teknologi Indonesia (USTI), Pekanbaru',
+            degree: 'Sarjana Sistem Informasi',
             year: '2021 - 2025',
         },
         {
@@ -269,9 +268,6 @@ export const user: User = {
             madeWith: ['Wordpress', 'Canva'],
             link: 'https://neisadentalcare.com/',
         },
-
-
-
     ],
     skills: [
         {

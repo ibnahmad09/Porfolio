@@ -95,10 +95,7 @@ pub async fn store(Valid(form): Valid<SaveProject>) -> laravel::Result<Redirect>
     Ok(Redirect::back().with("status", "Project berhasil ditambahkan"))
 }
 
-pub async fn update(
-    mut project: Project,
-    Valid(form): Valid<SaveProject>,
-) -> laravel::Result<Redirect> {
+pub async fn update(mut project: Project, Valid(form): Valid<SaveProject>) -> laravel::Result<Redirect> {
     let mut image_path = project.image_path.clone();
 
     if form.remove_image
@@ -115,11 +112,7 @@ pub async fn update(
     }
 
     let made_with = Json(split_tags(form.made_with.as_deref().unwrap_or("")));
-    let image_url = if form.remove_image {
-        None
-    } else {
-        form.image_url
-    };
+    let image_url = if form.remove_image { None } else { form.image_url };
 
     update!(project {
         project_name: form.project_name,

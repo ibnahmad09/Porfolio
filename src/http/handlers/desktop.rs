@@ -81,32 +81,26 @@ struct SkillGroupPayload {
 }
 
 pub async fn show() -> laravel::Result<Page> {
-    let profile = Profile::query().order_by(Profile::id.asc()).first().await?;
-
-    let experiences = Experience::query()
-        .with(Experience::positions)
-        .order_by(Experience::sort_order.asc())
-        .order_by(Experience::id.asc())
-        .get()
-        .await?;
-
-    let educations = Education::query()
-        .order_by(Education::sort_order.asc())
-        .order_by(Education::id.asc())
-        .get()
-        .await?;
-
-    let projects = Project::query()
-        .order_by(Project::sort_order.asc())
-        .order_by(Project::id.asc())
-        .get()
-        .await?;
-
-    let skill_groups = SkillGroup::query()
-        .order_by(SkillGroup::sort_order.asc())
-        .order_by(SkillGroup::id.asc())
-        .get()
-        .await?;
+    let (profile, experiences, educations, projects, skill_groups) = tokio::try_join!(
+        Profile::query().order_by(Profile::id.asc()).first(),
+        Experience::query()
+            .with(Experience::positions)
+            .order_by(Experience::sort_order.asc())
+            .order_by(Experience::id.asc())
+            .get(),
+        Education::query()
+            .order_by(Education::sort_order.asc())
+            .order_by(Education::id.asc())
+            .get(),
+        Project::query()
+            .order_by(Project::sort_order.asc())
+            .order_by(Project::id.asc())
+            .get(),
+        SkillGroup::query()
+            .order_by(SkillGroup::sort_order.asc())
+            .order_by(SkillGroup::id.asc())
+            .get(),
+    )?;
 
     let portfolio = PortfolioPayload {
         first_name: profile
@@ -119,35 +113,14 @@ pub async fn show() -> laravel::Result<Page> {
             .unwrap_or_else(|| "Ahmad Mulyana".to_string()),
         user_image: profile.as_ref().and_then(Profile::avatar_url),
         resume: profile.as_ref().and_then(Profile::resume_url),
-        email: profile
-            .as_ref()
-            .map(|p| p.email.clone())
-            .unwrap_or_default(),
-        linked_in: profile
-            .as_ref()
-            .map(|p| p.linkedin.clone())
-            .unwrap_or_default(),
-        git_hub: profile
-            .as_ref()
-            .map(|p| p.github.clone())
-            .unwrap_or_default(),
-        instagram: profile
-            .as_ref()
-            .map(|p| p.instagram.clone())
-            .unwrap_or_default(),
+        email: profile.as_ref().map(|p| p.email.clone()).unwrap_or_default(),
+        linked_in: profile.as_ref().map(|p| p.linkedin.clone()).unwrap_or_default(),
+        git_hub: profile.as_ref().map(|p| p.github.clone()).unwrap_or_default(),
+        instagram: profile.as_ref().map(|p| p.instagram.clone()).unwrap_or_default(),
         about_me: AboutMePayload {
-            intro: profile
-                .as_ref()
-                .map(|p| p.intro.clone())
-                .unwrap_or_default(),
-            description: profile
-                .as_ref()
-                .map(|p| p.description.clone())
-                .unwrap_or_default(),
-            outro: profile
-                .as_ref()
-                .map(|p| p.outro.clone())
-                .unwrap_or_default(),
+            intro: profile.as_ref().map(|p| p.intro.clone()).unwrap_or_default(),
+            description: profile.as_ref().map(|p| p.description.clone()).unwrap_or_default(),
+            outro: profile.as_ref().map(|p| p.outro.clone()).unwrap_or_default(),
         },
         experiences: experiences
             .into_iter()

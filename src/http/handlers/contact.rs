@@ -16,12 +16,15 @@ pub struct ContactRequest {
     pub email: String,
     #[validate(required, min_length(10), max_length(2000))]
     pub message: String,
+    #[validate(max_length(255))]
+    pub website: Option<String>,
 }
 
-pub async fn store(
-    contact: Section<Contact>,
-    Valid(form): Valid<ContactRequest>,
-) -> laravel::Result<Redirect> {
+pub async fn store(contact: Section<Contact>, Valid(form): Valid<ContactRequest>) -> laravel::Result<Redirect> {
+    if form.website.as_deref().is_some_and(|value| !value.is_empty()) {
+        return Ok(Redirect::back().with("status", "Message sent"));
+    }
+
     create!(ContactMessage {
         name: &form.name,
         email: &form.email,

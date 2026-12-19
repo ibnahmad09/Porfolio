@@ -62,7 +62,10 @@ function PositionForm({
     }
 
     return (
-        <form onSubmit={submit} className="mt-3 grid gap-3 rounded-md border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+        <form
+            onSubmit={submit}
+            className="mt-3 grid gap-3 rounded-md border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2"
+        >
             <div>
                 <label className="mb-1 block text-xs font-medium text-slate-700">Nama Posisi / Jabatan</label>
                 <input

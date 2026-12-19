@@ -27,9 +27,6 @@ impl Project {
             return Some(resolve_public_asset(path));
         }
 
-        self.image_url
-            .as_deref()
-            .filter(|s| !s.is_empty())
-            .map(str::to_string)
+        self.image_url.as_deref().filter(|s| !s.is_empty()).map(str::to_string)
     }
 }

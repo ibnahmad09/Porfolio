@@ -39,9 +39,7 @@ export default function Messages({ messages }: { messages: ContactMessageItem[] 
                                 key={item.id}
                                 className={[
                                     'rounded-md border p-4',
-                                    item.read_at
-                                        ? 'border-slate-200 bg-white'
-                                        : 'border-sky-200 bg-sky-50/40',
+                                    item.read_at ? 'border-slate-200 bg-white' : 'border-sky-200 bg-sky-50/40',
                                 ].join(' ')}
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-2">

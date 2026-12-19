@@ -15,6 +15,7 @@ export default function ContactMe() {
         name: '',
         email: '',
         message: '',
+        website: '',
     });
 
     function submit(event: FormEvent) {
@@ -40,6 +41,18 @@ export default function ContactMe() {
             )}
 
             <form onSubmit={submit} noValidate className="mt-5 flex flex-col gap-4">
+                <div aria-hidden="true" className="hidden">
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                        id="contact-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={data.website}
+                        onChange={(event) => setData('website', event.target.value)}
+                    />
+                </div>
                 <div>
                     <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-300">
                         Nama

@@ -32,9 +32,7 @@ export default function LockScreen({ wallpaper, onUnlock }: { wallpaper: number;
                         {now ? now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
                     </p>
                     <p className="mt-1 text-sm font-medium text-white/80">
-                        {now
-                            ? now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })
-                            : ''}
+                        {now ? now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }) : ''}
                     </p>
                 </div>
 

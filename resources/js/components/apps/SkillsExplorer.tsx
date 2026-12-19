@@ -41,7 +41,12 @@ const SKILL_DESCRIPTIONS: Record<string, string> = {
 
 function mapCategory(group: SkillGroup): VirtualCategory {
     const lower = group.name.toLowerCase();
-    if (lower.includes('pemograman') || lower.includes('pemrograman') || lower.includes('programming') || lower.includes('framework')) {
+    if (
+        lower.includes('pemograman') ||
+        lower.includes('pemrograman') ||
+        lower.includes('programming') ||
+        lower.includes('framework')
+    ) {
         return {
             group,
             fileName: 'Programming.codepack',
@@ -244,7 +249,10 @@ export default function SkillsExplorer({
                                             ].join(' ')}
                                         >
                                             <div className="flex w-full flex-wrap items-center justify-between gap-2">
-                                                <CategoryFileIcon kind={cat.kind} className="h-11 w-11 shrink-0 drop-shadow-md" />
+                                                <CategoryFileIcon
+                                                    kind={cat.kind}
+                                                    className="h-11 w-11 shrink-0 drop-shadow-md"
+                                                />
                                                 <span
                                                     className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-semibold tracking-wide ${cat.badgeClass}`}
                                                 >
@@ -253,8 +261,12 @@ export default function SkillsExplorer({
                                             </div>
 
                                             <div className="min-w-0 w-full">
-                                                <p className="truncate text-sm font-semibold text-white">{cat.fileName}</p>
-                                                <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">{cat.group.name}</p>
+                                                <p className="truncate text-sm font-semibold text-white">
+                                                    {cat.fileName}
+                                                </p>
+                                                <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
+                                                    {cat.group.name}
+                                                </p>
                                             </div>
 
                                             <div className="flex w-full items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-slate-300">
@@ -293,7 +305,9 @@ export default function SkillsExplorer({
                                                 >
                                                     <TechLogo name={name} className="h-9 w-9" />
                                                     <span className="text-xs font-medium text-white">{name}</span>
-                                                    <span className="text-[10px] text-slate-400">{category.fileName}</span>
+                                                    <span className="text-[10px] text-slate-400">
+                                                        {category.fileName}
+                                                    </span>
                                                 </button>
                                             );
                                         })}

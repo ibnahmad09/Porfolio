@@ -252,22 +252,10 @@ async fn seed_skill_groups() -> laravel::Result<()> {
     let groups = [
         (
             "Keahlian Bahasa Pemograman dan Framework",
-            vec![
-                "Next.js",
-                "JavaScript",
-                "Node",
-                "Laravel",
-                "HTML",
-                "CSS",
-                "Git",
-            ],
+            vec!["Next.js", "JavaScript", "Node", "Laravel", "HTML", "CSS", "Git"],
             1,
         ),
-        (
-            "Keahlian Tools Editing",
-            vec!["Canva", "Capcut", "Figma"],
-            2,
-        ),
+        ("Keahlian Tools Editing", vec!["Canva", "Capcut", "Figma"], 2),
         (
             "Keahlian Tools Artificial Intelligent (AI)",
             vec![

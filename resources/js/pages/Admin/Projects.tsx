@@ -113,10 +113,7 @@ export default function Projects({ projects }: { projects: ProjectItem[] }) {
     }
 
     const activePreview =
-        previewUrl ??
-        (!data.remove_image
-            ? data.image_url.trim() || editing?.resolvedImage || null
-            : null);
+        previewUrl ?? (!data.remove_image ? data.image_url.trim() || editing?.resolvedImage || null : null);
 
     return (
         <AdminLayout title="Kelola Projects">
@@ -284,11 +281,7 @@ export default function Projects({ projects }: { projects: ProjectItem[] }) {
                                 disabled={processing}
                                 className="rounded-md bg-sky-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-sky-700 disabled:opacity-60"
                             >
-                                {processing
-                                    ? 'Menyimpan...'
-                                    : editing
-                                      ? 'Simpan Perubahan'
-                                      : 'Tambah Project'}
+                                {processing ? 'Menyimpan...' : editing ? 'Simpan Perubahan' : 'Tambah Project'}
                             </button>
                         </div>
                     </form>
@@ -296,9 +289,7 @@ export default function Projects({ projects }: { projects: ProjectItem[] }) {
 
                 <section className="rounded-lg border border-slate-200 bg-white p-6">
                     <div className="mb-4 flex items-center justify-between">
-                        <h2 className="text-base font-semibold text-slate-900">
-                            Daftar Projects ({projects.length})
-                        </h2>
+                        <h2 className="text-base font-semibold text-slate-900">Daftar Projects ({projects.length})</h2>
                     </div>
 
                     {projects.length === 0 ? (

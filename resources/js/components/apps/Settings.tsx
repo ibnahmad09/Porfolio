@@ -12,10 +12,9 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
                 aria-checked={checked}
                 aria-label={label}
                 onClick={onChange}
-                className={[
-                    'relative h-6 w-11 rounded-full transition',
-                    checked ? 'bg-[#3b6bff]' : 'bg-white/20',
-                ].join(' ')}
+                className={['relative h-6 w-11 rounded-full transition', checked ? 'bg-[#3b6bff]' : 'bg-white/20'].join(
+                    ' ',
+                )}
             >
                 <span
                     className={[
@@ -68,11 +67,7 @@ export default function Settings({ state, dispatch }: AppProps) {
             <section className="mt-6 max-w-sm">
                 <h3 className="mb-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">System</h3>
                 <div className="flex flex-col gap-2.5">
-                    <Toggle
-                        label="Wifi"
-                        checked={state.tray.wifi}
-                        onChange={() => dispatch({ type: 'toggleWifi' })}
-                    />
+                    <Toggle label="Wifi" checked={state.tray.wifi} onChange={() => dispatch({ type: 'toggleWifi' })} />
                     <Toggle
                         label="Mute volume"
                         checked={state.tray.mute}

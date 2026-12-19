@@ -33,10 +33,7 @@ pub async fn store(Valid(form): Valid<SaveEducation>) -> laravel::Result<Redirec
     Ok(Redirect::back().with("status", "Pendidikan berhasil ditambahkan"))
 }
 
-pub async fn update(
-    mut education: Education,
-    Valid(form): Valid<SaveEducation>,
-) -> laravel::Result<Redirect> {
+pub async fn update(mut education: Education, Valid(form): Valid<SaveEducation>) -> laravel::Result<Redirect> {
     update!(education { ..form }).await?;
 
     Ok(Redirect::back().with("status", "Pendidikan berhasil diperbarui"))

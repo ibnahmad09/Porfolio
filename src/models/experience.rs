@@ -23,9 +23,7 @@ pub struct Experience {
 
 impl Experience {
     pub fn picture_url(&self) -> Option<String> {
-        self.organization_picture
-            .as_deref()
-            .map(resolve_public_asset)
+        self.organization_picture.as_deref().map(resolve_public_asset)
     }
 }
 

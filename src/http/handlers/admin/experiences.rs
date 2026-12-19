@@ -92,10 +92,7 @@ pub async fn index() -> laravel::Result<Page> {
         })
         .collect();
 
-    Ok(inertia::render(
-        "Admin/Experiences",
-        props! { experiences => items },
-    ))
+    Ok(inertia::render("Admin/Experiences", props! { experiences => items }))
 }
 
 pub async fn store(Valid(form): Valid<SaveExperience>) -> laravel::Result<Redirect> {
@@ -117,10 +114,7 @@ pub async fn store(Valid(form): Valid<SaveExperience>) -> laravel::Result<Redire
     Ok(Redirect::back().with("status", "Pengalaman berhasil ditambahkan"))
 }
 
-pub async fn update(
-    mut experience: Experience,
-    Valid(form): Valid<SaveExperience>,
-) -> laravel::Result<Redirect> {
+pub async fn update(mut experience: Experience, Valid(form): Valid<SaveExperience>) -> laravel::Result<Redirect> {
     let mut picture = experience.organization_picture.clone();
 
     if form.remove_picture

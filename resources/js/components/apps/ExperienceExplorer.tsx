@@ -340,7 +340,10 @@ function FloatingDetailWindow({
             const winW = Math.min(window.innerWidth * 0.94, 760);
             const maxX = Math.max(8, window.innerWidth - Math.min(winW, 260));
             const nextX = Math.max(8, Math.min(maxX, dragRef.current.origX + (event.clientX - dragRef.current.startX)));
-            const nextY = Math.max(8, Math.min(window.innerHeight - 120, dragRef.current.origY + (event.clientY - dragRef.current.startY)));
+            const nextY = Math.max(
+                8,
+                Math.min(window.innerHeight - 120, dragRef.current.origY + (event.clientY - dragRef.current.startY)),
+            );
             onMove(nextX, nextY);
         };
 
@@ -688,8 +691,9 @@ function FloatingDetailWindow({
                     <div className="flex flex-col gap-3">
                         <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-xs text-slate-300">
-                                Menampilkan <span className="font-semibold text-white">{associatedProjects.length}</span>{' '}
-                                proyek terkait. Klik proyek untuk membukanya di section Projects.
+                                Menampilkan{' '}
+                                <span className="font-semibold text-white">{associatedProjects.length}</span> proyek
+                                terkait. Klik proyek untuk membukanya di section Projects.
                             </p>
                             <button
                                 type="button"
@@ -831,8 +835,7 @@ export default function ExperienceExplorer({
                 (exp.endDate ?? '').toLowerCase().includes(query) ||
                 exp.positions.some(
                     (pos) =>
-                        pos.positionName.toLowerCase().includes(query) ||
-                        pos.description.toLowerCase().includes(query),
+                        pos.positionName.toLowerCase().includes(query) || pos.description.toLowerCase().includes(query),
                 ),
         );
     }, [user.experiences, query]);
@@ -873,9 +876,7 @@ export default function ExperienceExplorer({
 
     const focusWindow = (expId: number) => {
         topZRef.current += 1;
-        setOpenWindows((prev) =>
-            prev.map((w) => (w.experienceId === expId ? { ...w, zIndex: topZRef.current } : w)),
-        );
+        setOpenWindows((prev) => prev.map((w) => (w.experienceId === expId ? { ...w, zIndex: topZRef.current } : w)));
     };
 
     const closeWindow = (expId: number) => {
@@ -887,9 +888,7 @@ export default function ExperienceExplorer({
     };
 
     const toggleMaximizeWindow = (expId: number) => {
-        setOpenWindows((prev) =>
-            prev.map((w) => (w.experienceId === expId ? { ...w, maximized: !w.maximized } : w)),
-        );
+        setOpenWindows((prev) => prev.map((w) => (w.experienceId === expId ? { ...w, maximized: !w.maximized } : w)));
     };
 
     const changeWindowTab = (expId: number, tab: DetailTab) => {

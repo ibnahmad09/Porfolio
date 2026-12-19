@@ -128,9 +128,9 @@ pub async fn update(Valid(form): Valid<UpdateProfile>) -> laravel::Result<Redire
         resume_path = Some(file.store("resumes").disk("public").await?);
     }
 
-    let linkedin = form.linkedin.unwrap_or_default();
-    let github = form.github.unwrap_or_default();
-    let instagram = form.instagram.unwrap_or_default();
+    let linkedin = sanitize_social_link(form.linkedin);
+    let github = sanitize_social_link(form.github);
+    let instagram = sanitize_social_link(form.instagram);
     let intro = form.intro.unwrap_or_default();
     let description = form.description.unwrap_or_default();
     let outro = form.outro.unwrap_or_default();
@@ -168,4 +168,15 @@ pub async fn update(Valid(form): Valid<UpdateProfile>) -> laravel::Result<Redire
     }
 
     Ok(Redirect::back().with("status", "Profil berhasil diperbarui"))
+}
+
+fn sanitize_social_link(value: Option<String>) -> String {
+    let Some(raw) = value else {
+        return String::new();
+    };
+    let trimmed = raw.trim();
+    if trimmed.contains(':') && !trimmed.starts_with("https://") && !trimmed.starts_with("http://") {
+        return String::new();
+    }
+    trimmed.to_string()
 }

@@ -16,21 +16,20 @@ struct DashboardStats {
 
 #[laravel::auth::page(home)]
 pub async fn show() -> laravel::Result<Page> {
-    let projects = Project::query().count().await?;
-    let experiences = Experience::query().count().await?;
-    let educations = Education::query().count().await?;
-    let skill_groups = SkillGroup::query().count().await?;
-    let total_messages = ContactMessage::query().count().await?;
-    let unread_messages = ContactMessage::query()
-        .filter(ContactMessage::read_at.is_null())
-        .count()
-        .await?;
-
-    let recent_messages = ContactMessage::query()
-        .order_by(ContactMessage::created_at.desc())
-        .limit(5)
-        .get()
-        .await?;
+    let (projects, experiences, educations, skill_groups, total_messages, unread_messages, recent_messages) = tokio::try_join!(
+        Project::query().count(),
+        Experience::query().count(),
+        Education::query().count(),
+        SkillGroup::query().count(),
+        ContactMessage::query().count(),
+        ContactMessage::query()
+            .filter(ContactMessage::read_at.is_null())
+            .count(),
+        ContactMessage::query()
+            .order_by(ContactMessage::created_at.desc())
+            .limit(5)
+            .get(),
+    )?;
 
     let stats = DashboardStats {
         projects,

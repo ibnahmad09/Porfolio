@@ -20,13 +20,7 @@ interface Message {
     created_at: string;
 }
 
-export default function Dashboard({
-    stats,
-    recentMessages,
-}: {
-    stats: Stats;
-    recentMessages: Message[];
-}) {
+export default function Dashboard({ stats, recentMessages }: { stats: Stats; recentMessages: Message[] }) {
     const cards = [
         { label: 'Projects', value: stats.projects, href: '/admin/projects' },
         { label: 'Experience', value: stats.experiences, href: '/admin/experiences' },
@@ -73,8 +67,7 @@ export default function Dashboard({
                                 <div key={msg.id} className="py-3">
                                     <div className="flex items-center justify-between gap-2">
                                         <p className="text-sm font-medium text-slate-900">
-                                            {msg.name}{' '}
-                                            <span className="font-normal text-slate-500">({msg.email})</span>
+                                            {msg.name} <span className="font-normal text-slate-500">({msg.email})</span>
                                         </p>
                                         {!msg.read_at && (
                                             <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-medium text-sky-700">

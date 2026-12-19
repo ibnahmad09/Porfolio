@@ -45,7 +45,10 @@ export default function AdminLayout({ title, children }: { title: string; childr
                     ].join(' ')}
                 >
                     <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-                        <Link href="/admin" className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900">
+                        <Link
+                            href="/admin"
+                            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-900"
+                        >
                             <img src={logoLight} alt="Logo" className="h-8 w-8 rounded-lg object-contain" />
                             <span>Portfolio Admin</span>
                         </Link>
@@ -63,9 +66,7 @@ export default function AdminLayout({ title, children }: { title: string; childr
                         <ul className="flex flex-col gap-1">
                             {navItems.map((item) => {
                                 const active =
-                                    item.href === '/admin'
-                                        ? currentUrl === '/admin'
-                                        : currentUrl.startsWith(item.href);
+                                    item.href === '/admin' ? currentUrl === '/admin' : currentUrl.startsWith(item.href);
                                 return (
                                     <li key={item.href}>
                                         <Link
@@ -112,10 +113,7 @@ export default function AdminLayout({ title, children }: { title: string; childr
                 </aside>
 
                 {menuOpen && (
-                    <div
-                        className="fixed inset-0 z-30 bg-black/30 lg:hidden"
-                        onClick={() => setMenuOpen(false)}
-                    />
+                    <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenuOpen(false)} />
                 )}
 
                 <div className="flex min-w-0 flex-1 flex-col">

@@ -21,7 +21,7 @@ function initialWindows(): Record<AppId, WindowState> {
 export const initialOsState: OsState = {
     phase: 'locked',
     windows: initialWindows(),
-    wallpaper: 0,
+    wallpaper: 1,
     tray: { wifi: true, mute: false },
 };
 

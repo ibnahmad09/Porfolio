@@ -20,10 +20,7 @@ pub struct SavePosition {
     pub sort_order: i32,
 }
 
-pub async fn store(
-    experience: Experience,
-    Valid(form): Valid<SavePosition>,
-) -> laravel::Result<Redirect> {
+pub async fn store(experience: Experience, Valid(form): Valid<SavePosition>) -> laravel::Result<Redirect> {
     create!(ExperiencePosition {
         experience_id: experience.id,
         position_name: form.position_name.unwrap_or_default(),
@@ -38,10 +35,7 @@ pub async fn store(
     Ok(Redirect::back().with("status", "Posisi berhasil ditambahkan"))
 }
 
-pub async fn update(
-    mut position: ExperiencePosition,
-    Valid(form): Valid<SavePosition>,
-) -> laravel::Result<Redirect> {
+pub async fn update(mut position: ExperiencePosition, Valid(form): Valid<SavePosition>) -> laravel::Result<Redirect> {
     update!(position {
         position_name: form.position_name.unwrap_or_default(),
         start_date: form.start_date,

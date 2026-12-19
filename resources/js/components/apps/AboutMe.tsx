@@ -109,9 +109,7 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
             ? {
                   name: 'LinkedIn',
                   hint: 'Terhubung di LinkedIn',
-                  href: user.linkedIn.startsWith('http')
-                      ? user.linkedIn
-                      : `https://www.linkedin.com/${user.linkedIn}`,
+                  href: user.linkedIn.startsWith('http') ? user.linkedIn : `https://www.linkedin.com/${user.linkedIn}`,
                   icon: linkedinIcon,
               }
             : null,
@@ -184,7 +182,9 @@ function AboutSection({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
                         <Win11AssetIcon name="person" className="h-8 w-8 shrink-0 drop-shadow-sm" />
                         <div>
                             <h3 className="text-sm font-semibold text-white">Pendahuluan</h3>
-                            <p className="text-[11px] text-slate-400">Ringkasan singkat mengenai latar belakang dan minat</p>
+                            <p className="text-[11px] text-slate-400">
+                                Ringkasan singkat mengenai latar belakang dan minat
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -771,126 +771,126 @@ export default function AboutMe({ state }: AppProps) {
                         activeTab === 'Skills' ||
                         activeTab === 'Resume') && (
                         <div className="flex w-full items-center gap-2 sm:w-auto">
-                        {activeTab === 'Experience' && (
-                            <>
-                                <div className="relative min-w-0 flex-1 sm:flex-none">
-                                    <Icon
-                                        name="search"
-                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
-                                    />
-                                    <input
-                                        type="text"
-                                        value={experienceSearch}
-                                        onChange={(e) => setExperienceSearch(e.target.value)}
-                                        placeholder="Search Experience..."
-                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-40 sm:focus:w-52"
-                                    />
-                                </div>
+                            {activeTab === 'Experience' && (
+                                <>
+                                    <div className="relative min-w-0 flex-1 sm:flex-none">
+                                        <Icon
+                                            name="search"
+                                            className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={experienceSearch}
+                                            onChange={(e) => setExperienceSearch(e.target.value)}
+                                            placeholder="Search Experience..."
+                                            className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-40 sm:focus:w-52"
+                                        />
+                                    </div>
 
-                                <div className="flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-black/25 p-0.5">
+                                    <div className="flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-black/25 p-0.5">
+                                        <button
+                                            type="button"
+                                            aria-label="Grid view"
+                                            onClick={() => setExperienceView('grid')}
+                                            className={[
+                                                'flex h-6 w-6 items-center justify-center rounded-md transition',
+                                                experienceView === 'grid'
+                                                    ? 'bg-[#3b6bff] text-white'
+                                                    : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                            ].join(' ')}
+                                        >
+                                            <Icon name="grid" className="h-3.5 w-3.5" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-label="List view"
+                                            onClick={() => setExperienceView('list')}
+                                            className={[
+                                                'flex h-6 w-6 items-center justify-center rounded-md transition',
+                                                experienceView === 'list'
+                                                    ? 'bg-[#3b6bff] text-white'
+                                                    : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                            ].join(' ')}
+                                        >
+                                            <Icon name="list" className="h-3.5 w-3.5" />
+                                        </button>
+                                    </div>
+                                </>
+                            )}
+
+                            {activeTab === 'Projects' && (
+                                <>
+                                    <div className="relative min-w-0 flex-1 sm:flex-none">
+                                        <Icon
+                                            name="search"
+                                            className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={search}
+                                            onChange={(e) => setSearch(e.target.value)}
+                                            placeholder="Search"
+                                            className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-36 sm:focus:w-48"
+                                        />
+                                    </div>
+
                                     <button
                                         type="button"
-                                        aria-label="Grid view"
-                                        onClick={() => setExperienceView('grid')}
+                                        onClick={() => setProjectsShowDetails((v) => !v)}
+                                        aria-pressed={projectsShowDetails}
                                         className={[
-                                            'flex h-6 w-6 items-center justify-center rounded-md transition',
-                                            experienceView === 'grid'
-                                                ? 'bg-[#3b6bff] text-white'
-                                                : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                            'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                            projectsShowDetails
+                                                ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
+                                                : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
                                         ].join(' ')}
                                     >
-                                        <Icon name="grid" className="h-3.5 w-3.5" />
+                                        Details
                                     </button>
+                                </>
+                            )}
+
+                            {activeTab === 'Skills' && (
+                                <>
+                                    <div className="relative min-w-0 flex-1 sm:flex-none">
+                                        <Icon
+                                            name="search"
+                                            className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={skillsSearch}
+                                            onChange={(e) => setSkillsSearch(e.target.value)}
+                                            placeholder="Cari kategori atau skill..."
+                                            className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-44 sm:focus:w-56"
+                                        />
+                                    </div>
+
                                     <button
                                         type="button"
-                                        aria-label="List view"
-                                        onClick={() => setExperienceView('list')}
+                                        onClick={() => setSkillsShowDetails((v) => !v)}
+                                        aria-pressed={skillsShowDetails}
                                         className={[
-                                            'flex h-6 w-6 items-center justify-center rounded-md transition',
-                                            experienceView === 'list'
-                                                ? 'bg-[#3b6bff] text-white'
-                                                : 'text-white/60 hover:bg-white/10 hover:text-white',
+                                            'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
+                                            skillsShowDetails
+                                                ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
+                                                : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
                                         ].join(' ')}
                                     >
-                                        <Icon name="list" className="h-3.5 w-3.5" />
+                                        Details
                                     </button>
-                                </div>
-                            </>
-                        )}
+                                </>
+                            )}
 
-                        {activeTab === 'Projects' && (
-                            <>
-                                <div className="relative min-w-0 flex-1 sm:flex-none">
-                                    <Icon
-                                        name="search"
-                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
-                                    />
-                                    <input
-                                        type="text"
-                                        value={search}
-                                        onChange={(e) => setSearch(e.target.value)}
-                                        placeholder="Search"
-                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-36 sm:focus:w-48"
-                                    />
-                                </div>
-
-                                <button
-                                    type="button"
-                                    onClick={() => setProjectsShowDetails((v) => !v)}
-                                    aria-pressed={projectsShowDetails}
-                                    className={[
-                                        'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
-                                        projectsShowDetails
-                                            ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
-                                            : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
-                                    ].join(' ')}
+                            {activeTab === 'Resume' && (
+                                <a
+                                    href={user.resume}
+                                    download
+                                    className="rounded-lg bg-[#3b6bff] px-3.5 py-1.5 text-xs font-medium text-white shadow-md shadow-blue-600/30 transition hover:bg-[#4d7aff]"
                                 >
-                                    Details
-                                </button>
-                            </>
-                        )}
-
-                        {activeTab === 'Skills' && (
-                            <>
-                                <div className="relative min-w-0 flex-1 sm:flex-none">
-                                    <Icon
-                                        name="search"
-                                        className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/45"
-                                    />
-                                    <input
-                                        type="text"
-                                        value={skillsSearch}
-                                        onChange={(e) => setSkillsSearch(e.target.value)}
-                                        placeholder="Cari kategori atau skill..."
-                                        className="w-full rounded-lg border border-white/12 bg-black/25 py-1.5 pr-3 pl-8 text-xs text-white placeholder-white/40 outline-none transition focus:border-[#4f7cff] sm:w-44 sm:focus:w-56"
-                                    />
-                                </div>
-
-                                <button
-                                    type="button"
-                                    onClick={() => setSkillsShowDetails((v) => !v)}
-                                    aria-pressed={skillsShowDetails}
-                                    className={[
-                                        'shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition',
-                                        skillsShowDetails
-                                            ? 'border-blue-400/40 bg-[#3b6bff]/25 text-blue-100'
-                                            : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10',
-                                    ].join(' ')}
-                                >
-                                    Details
-                                </button>
-                            </>
-                        )}
-
-                        {activeTab === 'Resume' && (
-                            <a
-                                href={user.resume}
-                                download
-                                className="rounded-lg bg-[#3b6bff] px-3.5 py-1.5 text-xs font-medium text-white shadow-md shadow-blue-600/30 transition hover:bg-[#4d7aff]"
-                            >
-                                Download PDF
-                            </a>
-                        )}
+                                    Download PDF
+                                </a>
+                            )}
                         </div>
                     )}
                 </div>

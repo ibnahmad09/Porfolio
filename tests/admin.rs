@@ -7,9 +7,7 @@ use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn guests_are_redirected_to_admin_login(app: Application) {
-    app.get("/admin")
-        .await
-        .assert_redirect_to("/admin/login");
+    app.get("/admin").await.assert_redirect_to("/admin/login");
 }
 
 #[laravel::test]
@@ -43,9 +41,7 @@ async fn admin_can_login_and_view_dashboard(app: Application) -> laravel::Result
 }
 
 #[laravel::test]
-async fn admin_can_create_update_and_delete_project_with_uploaded_image(
-    app: Application,
-) -> laravel::Result<()> {
+async fn admin_can_create_update_and_delete_project_with_uploaded_image(app: Application) -> laravel::Result<()> {
     let disk = storage::fake("public")?;
     let user = User::factory().create().await?;
 
@@ -94,10 +90,7 @@ async fn admin_can_create_update_and_delete_project_with_uploaded_image(
 
     let updated = Project::find_or_fail(project.id).await?;
     assert_eq!(updated.project_name, "Klinik Demo Updated");
-    assert_eq!(
-        updated.image_url.as_deref(),
-        Some("https://cdn.example.com/cover.png")
-    );
+    assert_eq!(updated.image_url.as_deref(), Some("https://cdn.example.com/cover.png"));
 
     app.delete(format!("/admin/projects/{}", project.id))
         .acting_as(&user)
@@ -111,9 +104,7 @@ async fn admin_can_create_update_and_delete_project_with_uploaded_image(
 }
 
 #[laravel::test]
-async fn admin_can_manage_profile_education_experience_and_skills(
-    app: Application,
-) -> laravel::Result<()> {
+async fn admin_can_manage_profile_education_experience_and_skills(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
     app.post("/admin/profile")
@@ -198,9 +189,7 @@ async fn admin_can_manage_profile_education_experience_and_skills(
 }
 
 #[laravel::test]
-async fn contact_messages_are_saved_and_manageable_in_admin(
-    app: Application,
-) -> laravel::Result<()> {
+async fn contact_messages_are_saved_and_manageable_in_admin(app: Application) -> laravel::Result<()> {
     let _mail = mail::fake();
     let user = User::factory().create().await?;
 
@@ -234,6 +223,42 @@ async fn contact_messages_are_saved_and_manageable_in_admin(
         .assert_redirect();
 
     app.assert_model_missing(&msg).await;
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn admin_pages_are_marked_no_store_and_strip_unsafe_social_schemes(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
+    app.get("/admin")
+        .acting_as(&user)
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "no-store");
+
+    app.post("/admin/profile")
+        .acting_as(&user)
+        .form([
+            ("first_name", "Aditya"),
+            ("last_name", "Mulyana"),
+            ("email", "aditya@example.com"),
+            ("github", "javascript:alert(1)"),
+            ("linkedin", "https://linkedin.com/in/aditya"),
+            ("instagram", "aditya_dev"),
+        ])
+        .await
+        .assert_redirect();
+
+    app.assert_database_has(
+        "profiles",
+        json!({
+            "github": "",
+            "linkedin": "https://linkedin.com/in/aditya",
+            "instagram": "aditya_dev",
+        }),
+    )
+    .await;
 
     Ok(())
 }

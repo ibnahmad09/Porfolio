@@ -25,10 +25,7 @@ pub async fn create() -> Page {
     inertia::render("Admin/Login", props! {})
 }
 
-pub async fn store(
-    auth: Auth<User>,
-    login: ValidRequest<LoginRequest>,
-) -> laravel::Result<Redirect> {
+pub async fn store(auth: Auth<User>, login: ValidRequest<LoginRequest>) -> laravel::Result<Redirect> {
     let limit = Limit::per_minute(5);
     let key = format!("admin-login:{}|{}", login.email, login.request().ip());
 

@@ -60,10 +60,7 @@ pub async fn store(Valid(form): Valid<SaveSkillGroup>) -> laravel::Result<Redire
     Ok(Redirect::back().with("status", "Grup keahlian berhasil ditambahkan"))
 }
 
-pub async fn update(
-    mut skill_group: SkillGroup,
-    Valid(form): Valid<SaveSkillGroup>,
-) -> laravel::Result<Redirect> {
+pub async fn update(mut skill_group: SkillGroup, Valid(form): Valid<SaveSkillGroup>) -> laravel::Result<Redirect> {
     let values = Json(split_tags(&form.values));
 
     update!(skill_group {
