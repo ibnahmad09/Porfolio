@@ -81,7 +81,7 @@ export const user: User = {
                     endDate: 'Desember 2026',
                     isPresent: true,
                     description:
-                        'Bekerja di bagian divisi Digital Marketing sebagai Web Designer, bertanggung jawab atas pengembangan dan pemeliharaan website rumah sakit ataupun klinik berbasis Wordpress. Berkolaborasi dengan tim di divisi Digital Marketing dalam membantu mengumpulkan konten dari pihak rumah sakit dan klinik.  Mengelola situs Wordpress rumah sakit dan klinik untuk melakukan update rutin ketika ada konten baru dari pihak terkait. Selama bekerja di Assist.id, telah menyelesaikan sebanyak 30 proyek website dalam 9 bulan terakhir. ',
+                        'Bekerja di bagian divisi Digital Marketing sebagai Web Designer, bertanggung jawab atas pengembangan dan pemeliharaan website rumah sakit ataupun klinik berbasis Wordpress. Berkolaborasi dengan tim di divisi Digital Marketing dalam membantu mengumpulkan konten dari pihak rumah sakit dan klinik.  Mengelola situs Wordpress rumah sakit dan klinik untuk melakukan update rutin ketika ada konten baru dari pihak terkait. Selama bekerja di Assistid, telah menyelesaikan sebanyak 30 proyek website dalam 9 bulan terakhir. ',
                 },
             ],
         },

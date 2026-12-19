@@ -8,7 +8,7 @@ interface VirtualCategory {
     group: SkillGroup;
     fileName: string;
     extension: string;
-    kind: 'code' | 'design' | 'ai' | 'other';
+    kind: 'code' | 'design' | 'ai' | 'office' | 'other';
     accent: string;
     badgeClass: string;
     description: string;
@@ -37,6 +37,13 @@ const SKILL_DESCRIPTIONS: Record<string, string> = {
     opencode: 'Alat bantu pemrograman berbasis AI untuk efisiensi pengembangan di terminal/editor.',
     'capcut ai': 'Fitur AI di CapCut untuk otomatisasi penyuntingan video dan teks.',
     antigravity: 'Lingkungan agentic AI untuk membangun, menguji, dan mengelola proyek perangkat lunak.',
+    'microsoft 365':
+        'Rangkaian aplikasi perkantoran Microsoft (Word, Excel, PowerPoint, Outlook) untuk produktivitas kerja.',
+    'google workspace': 'Ekosistem produktivitas dan kolaborasi cloud Google (Docs, Sheets, Slides, Calendar).',
+    'google meet/zoom': 'Platform rapat daring, presentasi, dan kolaborasi video jarak jauh.',
+    'draw.io': 'Alat pembuatan diagram alur (flowchart), arsitektur sistem, ERD, dan visualisasi proses.',
+    'google drive': 'Layanan penyimpanan dan berbagi berkas berbasis cloud untuk kolaborasi tim.',
+    gmail: 'Layanan email profesional untuk komunikasi kerja dan manajemen korespondensi.',
 };
 
 function mapCategory(group: SkillGroup): VirtualCategory {
@@ -79,6 +86,22 @@ function mapCategory(group: SkillGroup): VirtualCategory {
             description: 'Kumpulan perangkat kecerdasan buatan (AI) untuk produktivitas dan pengembangan.',
         };
     }
+    if (
+        lower.includes('perkantoran') ||
+        lower.includes('office') ||
+        lower.includes('produktivitas') ||
+        lower.includes('productivity')
+    ) {
+        return {
+            group,
+            fileName: 'OfficeTools.officepack',
+            extension: '.officepack',
+            kind: 'office',
+            accent: 'from-emerald-500/30 to-teal-600/30 border-emerald-400/30 text-emerald-300',
+            badgeClass: 'border-emerald-400/30 bg-emerald-500/20 text-emerald-200',
+            description: 'Perangkat produktivitas perkantoran, kolaborasi dokumen, diagram, dan komunikasi.',
+        };
+    }
     const slug = group.name.replace(/[^a-zA-Z0-9]+/g, '') || 'Skills';
     return {
         group,
@@ -100,6 +123,9 @@ function CategoryFileIcon({ kind, className = 'h-12 w-12' }: { kind: VirtualCate
     }
     if (kind === 'ai') {
         return <Win11AssetIcon name="sparkle" className={className} />;
+    }
+    if (kind === 'office') {
+        return <Win11AssetIcon name="document" className={className} />;
     }
     return <Win11AssetIcon name="folder" className={className} />;
 }
@@ -385,7 +411,9 @@ export default function SkillsExplorer({
                                         Deskripsi
                                     </p>
                                     <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
-                                        {SKILL_DESCRIPTIONS[selectedSkill.name.trim().toLowerCase()] ??
+                                        {SKILL_DESCRIPTIONS[
+                                            selectedSkill.name.trim().toLowerCase().replace(/\.+$/, '')
+                                        ] ??
                                             `Teknologi yang digunakan dalam kategori ${selectedSkill.category.group.name}.`}
                                     </p>
                                 </div>

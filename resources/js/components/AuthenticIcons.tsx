@@ -5,12 +5,17 @@ import capcutIcon from '../assets/icons/tech/capcut.svg';
 import chatgptIcon from '../assets/icons/tech/chatgpt.svg';
 import claudeIcon from '../assets/icons/tech/claude.svg';
 import css3Icon from '../assets/icons/tech/css3.svg';
+import drawioIcon from '../assets/icons/tech/drawio.svg';
 import figmaIcon from '../assets/icons/tech/figma.svg';
 import gitIcon from '../assets/icons/tech/git.svg';
+import gmailIcon from '../assets/icons/tech/gmail.svg';
+import googleDriveIcon from '../assets/icons/tech/google-drive.svg';
+import googleMeetIcon from '../assets/icons/tech/google-meet.svg';
 import googleIcon from '../assets/icons/tech/google.svg';
 import html5Icon from '../assets/icons/tech/html5.svg';
 import javascriptIcon from '../assets/icons/tech/javascript.svg';
 import laravelIcon from '../assets/icons/tech/laravel.svg';
+import microsoft365Icon from '../assets/icons/tech/microsoft365.svg';
 import nextjsIcon from '../assets/icons/tech/nextjs.svg';
 import nodejsIcon from '../assets/icons/tech/nodejs.svg';
 import phpIcon from '../assets/icons/tech/php.svg';
@@ -137,10 +142,24 @@ const techMap: Record<string, TechIconConfig> = {
     claude: { src: claudeIcon },
     opencode: { src: win11Code, wrapperClass: 'rounded-xl bg-slate-900/90 p-1 border border-white/15' },
     antigravity: { src: googleIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    'microsoft 365': { src: microsoft365Icon, wrapperClass: 'rounded-xl bg-white/95 p-1.5' },
+    microsoft365: { src: microsoft365Icon, wrapperClass: 'rounded-xl bg-white/95 p-1.5' },
+    'office 365': { src: microsoft365Icon, wrapperClass: 'rounded-xl bg-white/95 p-1.5' },
+    'ms office': { src: microsoft365Icon, wrapperClass: 'rounded-xl bg-white/95 p-1.5' },
+    'google workspace': { src: googleIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    'google meet/zoom': { src: googleMeetIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    'google meet': { src: googleMeetIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    zoom: { src: googleMeetIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    'draw.io': { src: drawioIcon, wrapperClass: 'rounded-xl overflow-hidden' },
+    drawio: { src: drawioIcon, wrapperClass: 'rounded-xl overflow-hidden' },
+    'diagrams.net': { src: drawioIcon, wrapperClass: 'rounded-xl overflow-hidden' },
+    'google drive': { src: googleDriveIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    gdrive: { src: googleDriveIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
+    gmail: { src: gmailIcon, wrapperClass: 'rounded-xl bg-white p-1.5' },
 };
 
 export function TechBrandIcon({ name, className = 'h-9 w-9' }: { name: string; className?: string }) {
-    const key = name.trim().toLowerCase();
+    const key = name.trim().toLowerCase().replace(/\.+$/, '');
     const config = techMap[key];
 
     if (config) {
