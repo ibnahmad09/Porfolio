@@ -36,12 +36,6 @@ export default function StartMenu({ apps, onOpenApp, onLock }: Props) {
 
                 <div className="mt-5 flex items-center justify-between">
                     <p className="text-xs font-semibold tracking-wide text-white/75">Pinned</p>
-                    <a
-                        href="/admin"
-                        className="rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-white/80 transition hover:bg-white/12 hover:text-white"
-                    >
-                        Admin Panel ↗
-                    </a>
                 </div>
 
                 <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
