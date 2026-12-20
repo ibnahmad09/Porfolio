@@ -1,7 +1,6 @@
-import { usePage } from '@inertiajs/react';
-
 import defaultAvatar from '../assets/base/default_avatar.svg';
 import defaultResume from '../assets/CV Aditya Ahmad Mulyana.pdf';
+import { staticPortfolio } from '../data/staticPortfolio';
 
 export interface Position {
     id: number;
@@ -69,29 +68,10 @@ export interface ResolvedPortfolio extends Omit<PortfolioData, 'userImage' | 're
     resume: string;
 }
 
-const emptyPortfolio: PortfolioData = {
-    firstName: 'Aditya',
-    lastName: 'Ahmad Mulyana',
-    userImage: null,
-    resume: null,
-    email: '',
-    linkedIn: '',
-    gitHub: '',
-    instagram: '',
-    aboutMe: { intro: '', description: '', outro: '' },
-    experiences: [],
-    education: [],
-    projects: [],
-    skills: [],
-};
-
 export function usePortfolio(): ResolvedPortfolio {
-    const { portfolio } = usePage<{ portfolio?: PortfolioData }>().props;
-    const data = portfolio ?? emptyPortfolio;
-
     return {
-        ...data,
-        userImage: data.userImage ?? defaultAvatar,
-        resume: data.resume ?? defaultResume,
+        ...staticPortfolio,
+        userImage: staticPortfolio.userImage ?? defaultAvatar,
+        resume: staticPortfolio.resume ?? defaultResume,
     };
 }

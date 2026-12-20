@@ -1,16 +1,14 @@
 import '../css/app.css';
-import { createInertiaApp, router } from '@inertiajs/react';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 
-void createInertiaApp({
-    serverHead: true,
-    progress: {
-        color: '#F53003',
-    },
-});
+import Index from './pages/Desktop/Index';
 
-if (import.meta.env.DEV && typeof document !== 'undefined') {
-    document.addEventListener('laravel:restarted', (event) => {
-        event.preventDefault();
-        router.reload();
-    });
+const root = document.getElementById('root');
+if (root) {
+    createRoot(root).render(
+        <StrictMode>
+            <Index />
+        </StrictMode>,
+    );
 }
