@@ -1,7 +1,7 @@
 import default_avatar from '../assets/base/default_avatar.svg';
 import Freelance from '../assets/data/Freelance.png';
 import PayPal from '../assets/data/PayPal.jpeg';
-import ResumePDF from '../assets/Srinibas_Biswal_Resume.pdf';
+import ResumePDF from '../assets/CV Aditya Ahmad Mulyana.pdf';
 
 export interface Position {
     positionName: string;

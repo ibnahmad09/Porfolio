@@ -1,7 +1,7 @@
 import { usePage } from '@inertiajs/react';
 
 import defaultAvatar from '../assets/base/default_avatar.svg';
-import defaultResume from '../assets/Srinibas_Biswal_Resume.pdf';
+import defaultResume from '../assets/CV Aditya Ahmad Mulyana.pdf';
 
 export interface Position {
     id: number;
