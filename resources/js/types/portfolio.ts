@@ -1,6 +1,7 @@
 import defaultAvatar from '../assets/base/default_avatar.svg';
-import defaultResume from '../assets/CV Aditya Ahmad Mulyana.pdf';
 import { staticPortfolio } from '../data/staticPortfolio';
+
+const DEFAULT_RESUME_URL = '/cv-aditya-ahmad-mulyana.pdf';
 
 export interface Position {
     id: number;
@@ -72,6 +73,6 @@ export function usePortfolio(): ResolvedPortfolio {
     return {
         ...staticPortfolio,
         userImage: staticPortfolio.userImage ?? defaultAvatar,
-        resume: staticPortfolio.resume ?? defaultResume,
+        resume: staticPortfolio.resume ?? DEFAULT_RESUME_URL,
     };
 }
